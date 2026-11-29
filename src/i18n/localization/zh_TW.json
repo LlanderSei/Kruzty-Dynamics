@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "新增帳號",
             "switch": "切換",
-            "unuse": "取消使用"
+            "unuse": "取消使用",
+            "add": "新增",
+            "added": "已新增"
           },
           "activePresence": "活躍狀態",
           "modal": {

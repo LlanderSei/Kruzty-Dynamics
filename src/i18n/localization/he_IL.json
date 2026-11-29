@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "הוסף חשבון",
             "switch": "החלף",
-            "unuse": "בטל שימוש"
+            "unuse": "בטל שימוש",
+            "add": "הוסף",
+            "added": "נוסף"
           },
           "activePresence": "נוכחות פעילה",
           "modal": {

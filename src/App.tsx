@@ -138,35 +138,36 @@ function MainShell() {
   const {
     accounts,
     activeAccount,
+    presenceAccountIds,
     addAccount,
     removeAccount,
-    setActiveAccount,
-    unuseAccount,
+    addToPresenceList,
+    removeFromPresenceList,
   } = useAccounts()
 
   useEffect(() => {
     const bridge = (window as Window & { AndroidNativeBridge?: { isPresenceServiceRunning?: () => boolean; startPresenceService?: (config: string) => void } }).AndroidNativeBridge
     const refreshConfig = (event: Event) => {
-      const linkedAccountId = (event as CustomEvent<{ activeAccountId?: string }>).detail?.activeAccountId
+      const linkedAccountIds = (event as CustomEvent<{ activeAccountIds?: string[] }>).detail?.activeAccountIds
       if (!bridge?.isPresenceServiceRunning?.()) return
-      const nextConfig = collectPresenceConfig(linkedAccountId || activeAccount?.id)
+      const nextConfig = collectPresenceConfig(linkedAccountIds ?? presenceAccountIds)
       if (nextConfig === lastSentConfig.current) return
       lastSentConfig.current = nextConfig
       bridge.startPresenceService?.(nextConfig)
     }
     window.addEventListener('kd-presence-config-changed', refreshConfig)
     return () => window.removeEventListener('kd-presence-config-changed', refreshConfig)
-  }, [activeAccount?.id])
+  }, [presenceAccountIds])
 
   useEffect(() => {
     const bridge = (window as Window & { AndroidNativeBridge?: { isPresenceServiceRunning?: () => boolean; startPresenceService?: (config: string) => void } }).AndroidNativeBridge
     if (bridge?.isPresenceServiceRunning?.()) {
-      const nextConfig = collectPresenceConfig(activeAccount?.id)
+      const nextConfig = collectPresenceConfig(presenceAccountIds)
       if (nextConfig === lastSentConfig.current) return
       lastSentConfig.current = nextConfig
       bridge.startPresenceService?.(nextConfig)
     }
-  }, [activeAccount?.id])
+  }, [presenceAccountIds])
 
   // Sync live logs into modal state when opened
   useEffect(() => {
@@ -294,7 +295,7 @@ function MainShell() {
       <main className="flex-1 overflow-y-auto overscroll-y-contain max-w-xl w-full mx-auto p-4 flex flex-col">
         {activeTab === 'service' && (
           <ServiceDashboard
-            activeAccountId={activeAccount?.id}
+            presenceAccountIds={presenceAccountIds}
             onNavigateToCatalogue={() => setCurrentSubpage('app-catalogue')}
             onNavigateToAppStatusFields={() => setCurrentSubpage('app-status-fields')}
             onNavigateToAppPresenceConfig={() => setCurrentSubpage('app-presence-config')}
@@ -308,10 +309,11 @@ function MainShell() {
           <AccountsView
             accounts={accounts}
             activeAccount={activeAccount}
+            presenceAccountIds={presenceAccountIds}
             onAddAccount={addAccount}
             onRemoveAccount={removeAccount}
-            onSetActiveAccount={setActiveAccount}
-            onUnuseAccount={unuseAccount}
+            onAddToPresenceList={addToPresenceList}
+            onRemoveFromPresenceList={removeFromPresenceList}
           />
         )}
 
@@ -373,7 +375,7 @@ function MainShell() {
           </div>
           {activeAccount && (
             <div className="text-emerald-400">
-              [INFO] Active Identity: {activeAccount.displayName} ({activeAccount.username})
+              [INFO] Presence accounts ({presenceAccountIds.length}): {presenceAccountIds.map(id => accounts.find(a => a.id === id)?.displayName || accounts.find(a => a.id === id)?.username || id).join(', ')}
             </div>
           )}
         </div>

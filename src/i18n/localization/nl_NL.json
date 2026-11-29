@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "Account toevoegen",
             "switch": "Wisselen",
-            "unuse": "Niet gebruiken"
+            "unuse": "Niet gebruiken",
+            "add": "Toevoegen",
+            "added": "Toegevoegd"
           },
           "activePresence": "Actieve presence",
           "modal": {

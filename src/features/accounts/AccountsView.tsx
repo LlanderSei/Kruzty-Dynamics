@@ -4,8 +4,8 @@ import {
   UserX,
   LogOut,
   Trash2,
-  ArrowLeftRight,
   Plus,
+  Check,
   Loader2,
   ShieldCheck,
 } from 'lucide-react'
@@ -20,19 +20,21 @@ import { useTranslation } from '../../i18n/useTranslation'
 interface AccountsViewProps {
   accounts: DiscordAccount[]
   activeAccount: DiscordAccount | null
+  presenceAccountIds: string[]
   onAddAccount: (account: DiscordAccount) => void
   onRemoveAccount: (id: string) => void
-  onSetActiveAccount: (id: string) => void
-  onUnuseAccount: () => void
+  onAddToPresenceList: (id: string) => void
+  onRemoveFromPresenceList: (id: string) => void
 }
 
 export const AccountsView: React.FC<AccountsViewProps> = ({
   accounts,
   activeAccount,
+  presenceAccountIds,
   onAddAccount,
   onRemoveAccount,
-  onSetActiveAccount,
-  onUnuseAccount,
+  onAddToPresenceList,
+  onRemoveFromPresenceList,
 }) => {
   const { t } = useTranslation()
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
@@ -54,11 +56,15 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
         return
       }
       onAddAccount({ ...account, socialSdkLinked: true, isActive: accounts.length === 0 })
+      const nextPresenceIds = accounts.length === 0
+        ? [account.id]
+        : (presenceAccountIds.includes(account.id) ? presenceAccountIds : [...presenceAccountIds, account.id])
       window.dispatchEvent(new CustomEvent('app-toast', {
         detail: { message: `Discord account linked: ${account.displayName || account.username}.` },
       }))
+      addLog('info', `Presence account added: ${account.displayName || account.username} (${account.id})`)
       window.dispatchEvent(new CustomEvent('kd-presence-config-changed', {
-        detail: { activeAccountId: accounts.length === 0 ? account.id : activeAccount?.id || undefined },
+        detail: { activeAccountIds: nextPresenceIds },
       }))
       setIsLoginModalOpen(false)
       setLoginError('')
@@ -104,9 +110,9 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
       window.removeEventListener('discordSocialLoginError', handleSocialLoginError)
       window.removeEventListener('discordTokenCaptured', handleCaptured)
     }
-  }, [accounts, onAddAccount, t.toast.duplicateAccount, activeAccount?.id])
+  }, [accounts, onAddAccount, t.toast.duplicateAccount, activeAccount?.id, presenceAccountIds])
 
-  const inactiveAccounts = accounts.filter(a => !a.isActive)
+  const inactiveAccounts = accounts.filter(a => a.id !== activeAccount?.id)
 
   const handleOpenLoginPortal = () => {
     // Android native bridge: opens in-app WebView OAuth2 portal
@@ -252,7 +258,13 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
-                      onClick={onUnuseAccount}
+                      onClick={() => {
+                        onRemoveFromPresenceList(activeAccount.id)
+                        addLog('info', `Presence account removed: ${activeAccount.displayName || activeAccount.username} (${activeAccount.id})`)
+                        window.dispatchEvent(new CustomEvent('kd-presence-config-changed', {
+                          detail: { activeAccountIds: presenceAccountIds.filter(id => id !== activeAccount.id) },
+                        }))
+                      }}
                       title={t.pages.accounts.body.hasAccount.buttons.unuse}
                       aria-label={t.pages.accounts.body.hasAccount.buttons.unuse}
                       className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer hover:border-amber-500/50 hover:text-amber-500 active:scale-95"
@@ -356,22 +368,50 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
                       </p>
                     </div>
 
-                    {/* Actions: Switch, Logout */}
+                    {/* Actions: Add to presence list / Remove, Logout */}
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
-                        onClick={() => onSetActiveAccount(account.id)}
-                        title={t.pages.accounts.body.hasAccount.buttons.switch}
-                        aria-label={t.pages.accounts.body.hasAccount.buttons.switch}
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer hover:border-[var(--color-accent)] active:scale-95"
+                        onClick={() => {
+                          if (presenceAccountIds.includes(account.id)) {
+                            onRemoveFromPresenceList(account.id)
+                            addLog('info', `Presence account removed: ${account.displayName || account.username} (${account.id})`)
+                            window.dispatchEvent(new CustomEvent('kd-presence-config-changed', {
+                              detail: { activeAccountIds: presenceAccountIds.filter(id => id !== account.id) },
+                            }))
+                          } else {
+                            onAddToPresenceList(account.id)
+                            addLog('info', `Presence account added: ${account.displayName || account.username} (${account.id})`)
+                            window.dispatchEvent(new CustomEvent('kd-presence-config-changed', {
+                              detail: { activeAccountIds: [...presenceAccountIds, account.id] },
+                            }))
+                          }
+                        }}
+                        title={presenceAccountIds.includes(account.id)
+                          ? t.pages.accounts.body.hasAccount.buttons.added
+                          : t.pages.accounts.body.hasAccount.buttons.add}
+                        aria-label={presenceAccountIds.includes(account.id)
+                          ? t.pages.accounts.body.hasAccount.buttons.added
+                          : t.pages.accounts.body.hasAccount.buttons.add}
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer active:scale-95"
                         style={{
-                          backgroundColor: 'var(--color-bg-elevated)',
-                          borderColor: 'var(--color-border)',
-                          color: 'var(--color-text-base)',
+                          backgroundColor: presenceAccountIds.includes(account.id)
+                            ? 'var(--color-accent-subtle)'
+                            : 'var(--color-bg-elevated)',
+                          borderColor: presenceAccountIds.includes(account.id)
+                            ? 'var(--color-accent)'
+                            : 'var(--color-border)',
+                          color: presenceAccountIds.includes(account.id)
+                            ? 'var(--color-accent)'
+                            : 'var(--color-text-base)',
                         }}
                       >
-                        <ArrowLeftRight className="w-3.5 h-3.5" />
-                        <span>{t.pages.accounts.body.hasAccount.buttons.switch}</span>
+                        {presenceAccountIds.includes(account.id)
+                          ? <Check className="w-3.5 h-3.5" />
+                          : <Plus className="w-3.5 h-3.5" />}
+                        <span>{presenceAccountIds.includes(account.id)
+                          ? t.pages.accounts.body.hasAccount.buttons.added
+                          : t.pages.accounts.body.hasAccount.buttons.add}</span>
                       </button>
 
                       <button

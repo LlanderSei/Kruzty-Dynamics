@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "Add Account uwu",
             "switch": "Switch uwu",
-            "unuse": "Unuse uwu"
+            "unuse": "Unuse uwu",
+            "add": "Add uwu",
+            "added": "Added owo"
           },
           "activePresence": "Active Pwesence uwu",
           "modal": {

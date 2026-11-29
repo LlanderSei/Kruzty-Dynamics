@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "เพิ่มบัญชี",
             "switch": "สลับ",
-            "unuse": "เลิกใช้"
+            "unuse": "เลิกใช้",
+            "add": "เพิ่ม",
+            "added": "เพิ่มแล้ว"
           },
           "activePresence": "การแสดงตนที่ใช้งานอยู่",
           "modal": {

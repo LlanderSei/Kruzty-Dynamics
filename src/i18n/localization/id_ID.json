@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "Tambah Akun",
             "switch": "Ganti",
-            "unuse": "Jangan Gunakan"
+            "unuse": "Jangan Gunakan",
+            "add": "Tambahkan",
+            "added": "Ditambahkan"
           },
           "activePresence": "Presence Aktif",
           "modal": {

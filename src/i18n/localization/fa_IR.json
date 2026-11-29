@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "افزودن حساب",
             "switch": "تغییر",
-            "unuse": "عدم استفاده"
+            "unuse": "عدم استفاده",
+            "add": "افزودن",
+            "added": "افزوده شد"
           },
           "activePresence": "حضور فعال",
           "modal": {

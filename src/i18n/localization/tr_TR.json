@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "Hesap Ekle",
             "switch": "Değiştir",
-            "unuse": "Kullanma"
+            "unuse": "Kullanma",
+            "add": "Ekle",
+            "added": "Eklendi"
           },
           "activePresence": "Etkin Durum",
           "modal": {

@@ -172,6 +172,8 @@
           "buttons": {
             "unuse": "Unuse",
             "switch": "Switch",
+            "add": "Add",
+            "added": "Added",
             "addAccount": "Add Account"
           },
           "modal": {

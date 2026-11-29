@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "Ajouter un Compte",
             "switch": "Changer",
-            "unuse": "Ne plus utiliser"
+            "unuse": "Ne plus utiliser",
+            "add": "Ajouter",
+            "added": "Ajouté"
           },
           "activePresence": "Présence active",
           "modal": {

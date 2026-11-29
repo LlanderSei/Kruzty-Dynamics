@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "계정 추가",
             "switch": "전환",
-            "unuse": "사용 안 함"
+            "unuse": "사용 안 함",
+            "add": "추가",
+            "added": "추가됨"
           },
           "activePresence": "활성 프레즌스",
           "modal": {

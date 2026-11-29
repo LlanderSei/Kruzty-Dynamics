@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "Dodaj račun",
             "switch": "Prebaci",
-            "unuse": "Ne koristi"
+            "unuse": "Ne koristi",
+            "add": "Dodaj",
+            "added": "Dodano"
           },
           "activePresence": "Aktivna prisutnost",
           "modal": {
