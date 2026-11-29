@@ -11,6 +11,8 @@ import {
   RotateCcw,
   Loader2,
   Upload,
+  ListChecks,
+  MousePointerClick,
 } from 'lucide-react'
 import { Switch } from '../../components/Switch'
 import { Modal } from '../../components/Modal'
@@ -155,7 +157,7 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
   )
   const [searchQuery, setSearchQuery] = useState('')
   const [filterActive, setFilterActive] = useState(false)
-  const [filterEnabledOnly, setFilterEnabledOnly] = useState(false)
+  const [filterEnabledState, setFilterEnabledState] = useState<'all' | 'enabled' | 'disabled'>('all')
   const [filterActivityType, setFilterActivityType] = useState<AppActivityTypeSelection | 'all'>('all')
   const [filterActivityStatus, setFilterActivityStatus] = useState<AppStatusSelection | 'all'>('all')
   const [filterPlatform, setFilterPlatform] = useState<string | 'all'>('all')
@@ -163,10 +165,12 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
   // Batch Operations Mode state
   const [isBatchMode, setIsBatchMode] = useState(false)
   const [selectedPackages, setSelectedPackages] = useState<Set<string>>(new Set())
-  const [hasStagedChanges, setHasStagedChanges] = useState(false)
   const [isBatchModalOpen, setIsBatchModalOpen] = useState(false)
   const [isBatchConfirmOpen, setIsBatchConfirmOpen] = useState(false)
   const [isDiscardConfirmOpen, setIsDiscardConfirmOpen] = useState(false)
+  const [isStagedChangesModalOpen, setIsStagedChangesModalOpen] = useState(false)
+  const [isSelectionModalOpen, setIsSelectionModalOpen] = useState(false)
+  const [selectionAffectedByFilters, setSelectionAffectedByFilters] = useState(true)
 
   // Batch configure modal state
   const [batchToggleState, setBatchToggleState] = useState<boolean | 'keep'>('keep')
@@ -340,7 +344,8 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
 
       if (!matchesSearch) return false
 
-      if (filterEnabledOnly && !app.enabled) return false
+      if (filterEnabledState === 'enabled' && !app.enabled) return false
+      if (filterEnabledState === 'disabled' && app.enabled) return false
 
       if (filterActivityType !== 'all' && app.activityType !== filterActivityType) return false
       if (filterActivityStatus !== 'all' && (app.activityStatus || 'global') !== filterActivityStatus) return false
@@ -348,12 +353,81 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
 
       return true
     })
-  }, [displayedApps, searchQuery, filterEnabledOnly, filterActivityType, filterActivityStatus, filterPlatform])
+  }, [displayedApps, searchQuery, filterEnabledState, filterActivityType, filterActivityStatus, filterPlatform])
 
-  const hasActiveFilters = filterEnabledOnly || filterActivityType !== 'all' ||
+  const hasActiveFilters = filterEnabledState !== 'all' || filterActivityType !== 'all' ||
     filterActivityStatus !== 'all' || filterPlatform !== 'all'
 
   const enabledCount = useMemo(() => displayedApps.filter(a => a.enabled).length, [displayedApps])
+
+  // Staged changes (batch mode): apps whose staged profile differs from the applied one
+  const stagedChangeEntries = useMemo(() => {
+    if (!stagedApps) return []
+    const originals = new Map(apps.map(app => [app.packageName, app]))
+    const activityTypeLabel = (value: AppProfile['activityType']): string => {
+      switch (value) {
+        case 'global': return t.choices.globalDefault
+        case 2: return t.choices.activityType.listening
+        case 3: return t.choices.activityType.watching
+        case 5: return t.choices.activityType.competing
+        default: return t.choices.activityType.playing
+      }
+    }
+    const activityStatusLabel = (value: AppProfile['activityStatus']): string => {
+      switch (value) {
+        case 'global': return t.choices.globalDefault
+        case 'idle': return t.choices.activityStatus.idle
+        case 'dnd': return t.choices.activityStatus.dnd
+        case 'offline': return t.choices.activityStatus.offline
+        case 'invisible': return t.choices.activityStatus.invisible
+        case 'streaming': return t.choices.activityStatus.streaming
+        default: return t.choices.activityStatus.online
+      }
+    }
+    const staged = t.subPages.application.catalogue.stagedChanges
+    const entries: Array<{
+      app: AppProfile
+      changes: Array<{ label: string; oldValue: string; newValue: string }>
+    }> = []
+    for (const app of stagedApps) {
+      const original = originals.get(app.packageName)
+      if (!original) continue
+      const changes: Array<{ label: string; oldValue: string; newValue: string }> = []
+      if (Boolean(original.enabled) !== Boolean(app.enabled)) {
+        changes.push({
+          label: t.labels.presenceToggle,
+          oldValue: original.enabled ? staged.valueEnabled : staged.valueDisabled,
+          newValue: app.enabled ? staged.valueEnabled : staged.valueDisabled,
+        })
+      }
+      if ((original.activityType ?? 'global') !== (app.activityType ?? 'global')) {
+        changes.push({
+          label: t.labels.activityType,
+          oldValue: activityTypeLabel(original.activityType),
+          newValue: activityTypeLabel(app.activityType),
+        })
+      }
+      if ((original.activityStatus ?? 'global') !== (app.activityStatus ?? 'global')) {
+        changes.push({
+          label: t.labels.activityStatus,
+          oldValue: activityStatusLabel(original.activityStatus),
+          newValue: activityStatusLabel(app.activityStatus),
+        })
+      }
+      if ((original.platform || 'Android') !== (app.platform || 'Android')) {
+        changes.push({
+          label: t.labels.platformType,
+          oldValue: original.platform || 'Android',
+          newValue: app.platform || 'Android',
+        })
+      }
+      if (changes.length > 0) entries.push({ app, changes })
+    }
+    return entries
+  }, [stagedApps, apps, t])
+
+  const stagedChangeCount = stagedChangeEntries.length
+  const hasStagedChanges = stagedChangeCount > 0
 
   // Single app toggle
   const toggleApp = (packageName: string) => {
@@ -439,8 +513,43 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
         }
       })
     )
-    setHasStagedChanges(true)
     setIsBatchModalOpen(false)
+  }
+
+  const unstageApp = (packageName: string) => {
+    setStagedApps(prev => {
+      if (!prev) return prev
+      const original = apps.find(app => app.packageName === packageName)
+      if (!original) return prev
+      return prev.map(app => (app.packageName === packageName ? original : app))
+    })
+  }
+
+  const unstageAll = () => {
+    setStagedApps(null)
+    setIsStagedChangesModalOpen(false)
+  }
+
+  // Selection options (batch mode)
+  const selectionPool = selectionAffectedByFilters ? filteredApps : displayedApps
+
+  const selectAllApps = () => {
+    setSelectedPackages(new Set(selectionPool.map(app => app.packageName)))
+  }
+
+  const deselectAllApps = () => {
+    setSelectedPackages(new Set())
+  }
+
+  const selectInvertedApps = () => {
+    setSelectedPackages(prev => {
+      const next = new Set(prev)
+      for (const app of selectionPool) {
+        if (next.has(app.packageName)) next.delete(app.packageName)
+        else next.add(app.packageName)
+      }
+      return next
+    })
   }
 
   const handleExitBatchMode = () => {
@@ -464,7 +573,8 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
   // otherwise sits later in the handler stack and navigates away first.
   useBackHandler(
     handleBack,
-    !customizingApp && !isBatchModalOpen && !isBatchConfirmOpen && !isDiscardConfirmOpen
+    !customizingApp && !isBatchModalOpen && !isBatchConfirmOpen && !isDiscardConfirmOpen &&
+      !isStagedChangesModalOpen && !isSelectionModalOpen
   )
 
   const confirmApplyAll = () => {
@@ -473,7 +583,6 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
     setIsBatchConfirmOpen(false)
     setIsBatchMode(false)
     setSelectedPackages(new Set())
-    setHasStagedChanges(false)
   }
 
   return (
@@ -513,7 +622,9 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
           <div className="flex-1 min-w-0">
             <h1 className="text-sm font-bold truncate">{t.subPages.application.catalogue.title}</h1>
             <p className="text-[11px] truncate mt-0.5" style={{ color: 'var(--color-text-muted)' }}>
-              {t.subPages.application.catalogue.subtitle.replace('{apps}', String(apps.length)).replace('{enabled}', String(enabledCount))}
+              {isBatchMode
+                ? t.subPages.application.catalogue.batchModeSubtitle.replace('{n}', String(stagedChangeCount))
+                : t.subPages.application.catalogue.subtitle.replace('{apps}', String(apps.length)).replace('{enabled}', String(enabledCount))}
             </p>
           </div>
         </div>
@@ -525,7 +636,6 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
             onClick={() => {
               setIsBatchMode(true)
               setSelectedPackages(new Set())
-              setHasStagedChanges(false)
             }}
             className="p-2 rounded-xl border transition-all cursor-pointer hover:border-[var(--color-accent)] active:scale-95 shrink-0"
             style={{
@@ -537,6 +647,24 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
             aria-label={t.buttons.batch}
           >
             <CheckSquare className="w-4 h-4" />
+          </button>
+        )}
+
+        {/* Staged Changes Icon (Batch mode only, opens the staged changes modal) */}
+        {isBatchMode && (
+          <button
+            type="button"
+            onClick={() => setIsStagedChangesModalOpen(true)}
+            className="p-2 rounded-xl border transition-all cursor-pointer hover:border-[var(--color-accent)] active:scale-95 shrink-0"
+            style={{
+              backgroundColor: hasStagedChanges ? 'var(--color-accent-subtle)' : 'var(--color-bg-elevated)',
+              borderColor: hasStagedChanges ? 'var(--color-accent)' : 'var(--color-border)',
+              color: hasStagedChanges ? 'var(--color-accent)' : 'var(--color-text-muted)',
+            }}
+            title={t.subPages.application.catalogue.stagedChanges.title}
+            aria-label={t.subPages.application.catalogue.stagedChanges.title}
+          >
+            <ListChecks className="w-4 h-4" />
           </button>
         )}
       </header>
@@ -614,7 +742,7 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
               <button
                 type="button"
                 onClick={() => {
-                  setFilterEnabledOnly(false)
+                  setFilterEnabledState('all')
                   setFilterActivityType('all')
                   setFilterActivityStatus('all')
                   setFilterPlatform('all')
@@ -655,21 +783,15 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
               </div>
 
               <div className="grid grid-cols-2 gap-2 items-center">
-                <button
-                  type="button"
-                  onClick={() => setFilterEnabledOnly(prev => !prev)}
-                  className="p-2 rounded-xl border text-left flex items-center justify-between cursor-pointer transition-colors"
-                  style={{
-                    backgroundColor: filterEnabledOnly
-                      ? 'var(--color-accent-subtle)'
-                      : 'var(--color-bg-surface)',
-                    borderColor: filterEnabledOnly ? 'var(--color-accent)' : 'var(--color-border)',
-                    color: filterEnabledOnly ? 'var(--color-accent)' : 'var(--color-text-base)',
-                  }}
+                <Select
+                  value={filterEnabledState}
+                  onChange={e => setFilterEnabledState(e.target.value as 'all' | 'enabled' | 'disabled')}
+                  fullWidth={true}
                 >
-                  <span className="font-medium text-xs">{t.choices.enabledOnly}</span>
-                  {filterEnabledOnly && <Check className="w-3.5 h-3.5" />}
-                </button>
+                  <option value="all">{t.choices.allApps}</option>
+                  <option value="enabled">{t.choices.enabledOnly}</option>
+                  <option value="disabled">{t.choices.disabledOnly}</option>
+                </Select>
 
                 <Select
                   value={filterActivityType}
@@ -886,7 +1008,23 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
               <Sliders className="w-5 h-5" />
             </button>
 
-            {/* 2. X FAB (Cancel batch mode) */}
+            {/* 2. Selection Options FAB */}
+            <button
+              type="button"
+              onClick={() => setIsSelectionModalOpen(true)}
+              className="w-11 h-11 rounded-full shadow-lg flex items-center justify-center transition-all cursor-pointer active:scale-95 border"
+              style={{
+                backgroundColor: 'var(--color-bg-surface)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-text-base)',
+              }}
+              title={t.subPages.application.catalogue.selectionOptions.title}
+              aria-label={t.subPages.application.catalogue.selectionOptions.title}
+            >
+              <MousePointerClick className="w-5 h-5" />
+            </button>
+
+            {/* 3. X FAB (Cancel batch mode) */}
             <button
               type="button"
               onClick={handleExitBatchMode}
@@ -1398,7 +1536,7 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
         }
       >
         <p className="text-xs leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
-            {t.subPages.application.catalogue.modal.bulkConfigure.apply.desc} <strong>{selectedPackages.size}</strong> {t.subPages.application.catalogue.modal.bulkConfigure.apply.selectedApps}
+            {t.subPages.application.catalogue.modal.bulkConfigure.apply.desc} <strong>{stagedChangeCount}</strong> {t.subPages.application.catalogue.modal.bulkConfigure.apply.selectedApps}
         </p>
       </Modal>
 
@@ -1422,7 +1560,6 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
                 setIsDiscardConfirmOpen(false)
                 setIsBatchMode(false)
                 setSelectedPackages(new Set())
-                setHasStagedChanges(false)
                 setStagedApps(null)
               }}
             >
@@ -1434,6 +1571,133 @@ export const AppCatalogue: React.FC<AppCatalogueProps> = ({ onBack }) => {
         <p className="text-xs leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
           {t.subPages.application.catalogue.modal.bulkConfigure.discard.desc}
         </p>
+      </Modal>
+
+      {/* ======================================================== */}
+      {/* MODAL: Staged Changes (ListChecks header button) */}
+      {/* ======================================================== */}
+      <Modal
+        isOpen={isStagedChangesModalOpen}
+        onClose={() => setIsStagedChangesModalOpen(false)}
+        title={t.subPages.application.catalogue.stagedChanges.title}
+        subtitle={t.subPages.application.catalogue.stagedChanges.subtitle.replace('{n}', String(stagedChangeCount))}
+        footer={
+          <div className="flex items-center gap-2 justify-end w-full">
+            <Button size="sm" variant="outline" onClick={() => setIsStagedChangesModalOpen(false)}>
+              {t.buttons.close}
+            </Button>
+            <Button
+              size="sm"
+              variant="danger"
+              disabled={!hasStagedChanges}
+              onClick={unstageAll}
+            >
+              {t.subPages.application.catalogue.stagedChanges.unstageAll}
+            </Button>
+          </div>
+        }
+      >
+        {stagedChangeEntries.length === 0 ? (
+          <p className="py-4 text-center text-xs" style={{ color: 'var(--color-text-muted)' }}>
+            {t.subPages.application.catalogue.stagedChanges.empty}
+          </p>
+        ) : (
+          <div className="space-y-2">
+            {stagedChangeEntries.map(({ app, changes }) => (
+              <div
+                key={app.packageName}
+                className="p-3 rounded-2xl border flex items-start gap-3"
+                style={{
+                  backgroundColor: 'var(--color-bg-surface)',
+                  borderColor: 'var(--color-border)',
+                }}
+              >
+                <div
+                  className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border"
+                  style={{
+                    backgroundColor: 'var(--color-bg-elevated)',
+                    borderColor: 'var(--color-border)',
+                  }}
+                >
+                  {app.iconOverride || appIcons[app.packageName] ? (
+                    <img
+                      src={app.iconOverride || appIcons[app.packageName]}
+                      alt={`${app.systemLabel} icon`}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-sm font-bold" style={{ color: 'var(--color-accent)' }}>
+                      {app.systemLabel.trim().charAt(0).toUpperCase() || '?'}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-xs font-bold truncate">{app.projectedName}</h3>
+                  {changes.map(change => (
+                    <p key={change.label} className="text-[10px] mt-0.5" style={{ color: 'var(--color-text-muted)' }}>
+                      {change.label}: {change.oldValue} → <span style={{ color: '#22c55e' }}>{change.newValue}</span>
+                    </p>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => unstageApp(app.packageName)}
+                  className="p-1.5 shrink-0 rounded-xl border transition-all cursor-pointer hover:border-[var(--color-accent)] active:scale-95"
+                  style={{
+                    backgroundColor: 'var(--color-bg-elevated)',
+                    borderColor: 'var(--color-border)',
+                    color: 'var(--color-text-muted)',
+                  }}
+                  title={t.subPages.application.catalogue.stagedChanges.unstage}
+                  aria-label={t.subPages.application.catalogue.stagedChanges.unstage}
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </Modal>
+
+      {/* ======================================================== */}
+      {/* MODAL: Selection Options (MousePointerClick FAB) */}
+      {/* ======================================================== */}
+      <Modal
+        isOpen={isSelectionModalOpen}
+        onClose={() => setIsSelectionModalOpen(false)}
+        title={t.subPages.application.catalogue.selectionOptions.title}
+        footer={
+          <div className="flex items-center gap-2 justify-end w-full">
+            <Button size="sm" variant="outline" onClick={() => setIsSelectionModalOpen(false)}>
+              {t.buttons.close}
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-3">
+          <div className="grid grid-cols-3 gap-2">
+            <Button size="sm" variant="outline" onClick={selectAllApps}>
+              {t.subPages.application.catalogue.selectionOptions.selectAll}
+            </Button>
+            <Button size="sm" variant="outline" onClick={deselectAllApps}>
+              {t.subPages.application.catalogue.selectionOptions.deselectAll}
+            </Button>
+            <Button size="sm" variant="outline" onClick={selectInvertedApps}>
+              {t.subPages.application.catalogue.selectionOptions.selectInverted}
+            </Button>
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-xs font-semibold">{t.subPages.application.catalogue.selectionOptions.affectedByFilters}</span>
+            <Switch
+              checked={selectionAffectedByFilters}
+              onChange={setSelectionAffectedByFilters}
+              aria-label={t.subPages.application.catalogue.selectionOptions.affectedByFilters}
+            />
+          </div>
+        </div>
       </Modal>
 
       {iconUploadProgress !== null && (

@@ -365,7 +365,24 @@
         "search": "애플리케이션 검색...",
         "subtitle": "{apps}개 앱 | {enabled}개 활성화됨",
         "title": "애플리케이션 카탈로그",
-        "uploadProgress": "앱 아이콘을 ImgBB에 업로드 중"
+        "uploadProgress": "앱 아이콘을 ImgBB에 업로드 중",
+        "batchModeSubtitle": "일괄 작업 모드 - {n}개의 준비된 변경",
+        "stagedChanges": {
+          "title": "준비된 변경",
+          "subtitle": "이 일괄 작업 중 {n}개의 준비된 변경이 있습니다.",
+          "empty": "준비된 변경이 없습니다.",
+          "unstage": "되돌리기",
+          "unstageAll": "모두 되돌리기",
+          "valueEnabled": "활성화",
+          "valueDisabled": "비활성화"
+        },
+        "selectionOptions": {
+          "title": "선택 옵션",
+          "selectAll": "모두 선택",
+          "deselectAll": "선택 해제",
+          "selectInverted": "선택 반전",
+          "affectedByFilters": "선택이 필터의 영향을 받습니다"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "앱 감지 표현식을 사용자 지정합니다.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "다크",
       "light": "라이트"
-    }
+    },
+    "allApps": "모든 앱",
+    "disabledOnly": "비활성화된 앱만"
   },
   "labels": {
     "activityStatus": "활동 상태",

@@ -365,7 +365,24 @@
         "search": "Search applications...",
         "subtitle": "{apps} apps | {enabled} enabled",
         "title": "Application Catalogue",
-        "uploadProgress": "App icon — ImgBB'va uploading"
+        "uploadProgress": "App icon — ImgBB'va uploading",
+        "batchModeSubtitle": "Blrrp Bulk Mode - {n} glorp changes",
+        "stagedChanges": {
+          "title": "Glorp Changes",
+          "subtitle": "There are {n} glorp changes during this blrrp operation.",
+          "empty": "No glorp changes.",
+          "unstage": "Unglorp",
+          "unstageAll": "Unglorp All",
+          "valueEnabled": "Glorped",
+          "valueDisabled": "Unglorped"
+        },
+        "selectionOptions": {
+          "title": "Selection Blrrp",
+          "selectAll": "Glorp All",
+          "deselectAll": "Unglorp All",
+          "selectInverted": "Glorp Inverted",
+          "affectedByFilters": "Selection affected by glorp filters"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "Expressions customize — app detection'va.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "Dark",
       "light": "Light"
-    }
+    },
+    "allApps": "All Zlorp",
+    "disabledOnly": "Unglorped Only"
   },
   "labels": {
     "activityStatus": "Activity Status",

@@ -365,7 +365,24 @@
         "search": "搜索应用...",
         "subtitle": "{apps} 个应用 | {enabled} 个已启用",
         "title": "应用目录",
-        "uploadProgress": "正在上传应用图标至 ImgBB"
+        "uploadProgress": "正在上传应用图标至 ImgBB",
+        "batchModeSubtitle": "批量操作模式 - {n} 个暂存更改",
+        "stagedChanges": {
+          "title": "暂存更改",
+          "subtitle": "本次批量操作中有 {n} 个暂存更改。",
+          "empty": "没有暂存更改。",
+          "unstage": "撤销",
+          "unstageAll": "全部撤销",
+          "valueEnabled": "已启用",
+          "valueDisabled": "已禁用"
+        },
+        "selectionOptions": {
+          "title": "选择选项",
+          "selectAll": "全选",
+          "deselectAll": "取消全选",
+          "selectInverted": "反选",
+          "affectedByFilters": "选择受筛选器影响"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "自定义应用检测表达式。",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "深色",
       "light": "浅色"
-    }
+    },
+    "allApps": "所有应用",
+    "disabledOnly": "仅已禁用"
   },
   "labels": {
     "activityStatus": "活动状态",

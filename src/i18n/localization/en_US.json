@@ -393,7 +393,24 @@
         "uploadProgress": "Uploading app icon to ImgBB",
         "androidOnly": "Installed app discovery is available in the Android app.",
         "loadAppsFailed": "Unable to load installed apps.",
-        "loading": ""
+        "loading": "",
+        "batchModeSubtitle": "Bulk Operation Mode - {n} staged changes",
+        "stagedChanges": {
+          "title": "Staged Changes",
+          "subtitle": "There are {n} staged changes during this bulk operation.",
+          "empty": "No staged changes.",
+          "unstage": "Unstage",
+          "unstageAll": "Unstage All",
+          "valueEnabled": "Enabled",
+          "valueDisabled": "Disabled"
+        },
+        "selectionOptions": {
+          "title": "Selection Options",
+          "selectAll": "Select All",
+          "deselectAll": "Deselect All",
+          "selectInverted": "Select Inverted",
+          "affectedByFilters": "Selection affected by filters"
+        }
       },
       "statusFieldConfig": {
         "title": "Application Status Field Config",
@@ -586,6 +603,8 @@
       "streaming": "Streaming"
     },
     "enabledOnly": "Enabled Only",
+    "disabledOnly": "Disabled Only",
+    "allApps": "All Apps",
     "globalDefault": "Global Default",
     "allPlatforms": "All Platforms",
     "keepCurrent": "Keep Current",

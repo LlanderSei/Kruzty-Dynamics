@@ -365,7 +365,24 @@
         "search": "البحث عن التطبيقات...",
         "subtitle": "{apps} تطبيقات | {enabled} ممكّن",
         "title": "كتالوج التطبيقات",
-        "uploadProgress": "تحميل رمز التطبيق إلى ImgBB"
+        "uploadProgress": "تحميل رمز التطبيق إلى ImgBB",
+        "batchModeSubtitle": "وضع التشغيل المجمّع - {n} تغييرات مُجهّزة",
+        "stagedChanges": {
+          "title": "التغييرات المُجهّزة",
+          "subtitle": "هناك {n} تغييرات مُجهّزة أثناء هذا التشغيل المجمّع.",
+          "empty": "لا توجد تغييرات مُجهّزة.",
+          "unstage": "إلغاء",
+          "unstageAll": "إلغاء الكل",
+          "valueEnabled": "مُفعّل",
+          "valueDisabled": "مُعطّل"
+        },
+        "selectionOptions": {
+          "title": "خيارات التحديد",
+          "selectAll": "تحديد الكل",
+          "deselectAll": "إلغاء تحديد الكل",
+          "selectInverted": "تحديد معكوس",
+          "affectedByFilters": "التحديد يتأثر بالمرشحات"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "تخصيص التعبيرات للكشف عن التطبيق.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "داكن",
       "light": "فاتح"
-    }
+    },
+    "allApps": "كل التطبيقات",
+    "disabledOnly": "المُعطّلة فقط"
   },
   "labels": {
     "activityStatus": "حالة النشاط",

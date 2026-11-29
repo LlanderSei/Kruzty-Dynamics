@@ -365,7 +365,24 @@
         "search": "חפש אפליקציות...",
         "subtitle": "{apps} אפליקציות | {enabled} מופעלות",
         "title": "קטלוג אפליקציות",
-        "uploadProgress": "מעלה סמל אפליקציה ל-ImgBB"
+        "uploadProgress": "מעלה סמל אפליקציה ל-ImgBB",
+        "batchModeSubtitle": "מצב פעולה קבוצתית - {n} שינויים ממתינים",
+        "stagedChanges": {
+          "title": "שינויים ממתינים",
+          "subtitle": "יש {n} שינויים ממתינים במהלך פעולה קבוצתית זו.",
+          "empty": "אין שינויים ממתינים.",
+          "unstage": "בטל",
+          "unstageAll": "בטל הכל",
+          "valueEnabled": "מופעל",
+          "valueDisabled": "מושבת"
+        },
+        "selectionOptions": {
+          "title": "אפשרויות בחירה",
+          "selectAll": "בחר הכל",
+          "deselectAll": "נקה בחירה",
+          "selectInverted": "בחירה הפוכה",
+          "affectedByFilters": "הבחירה מושפעת מסינונים"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "התאם אישית ביטויים לזיהוי אפליקציות.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "כהה",
       "light": "בהיר"
-    }
+    },
+    "allApps": "כל האפליקציות",
+    "disabledOnly": "מושבתות בלבד"
   },
   "labels": {
     "activityStatus": "סטטוס פעילות",

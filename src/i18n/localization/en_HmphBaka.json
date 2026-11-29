@@ -365,7 +365,24 @@
         "search": "Start searching applications you stupid baka!!! HMPH!",
         "subtitle": "{apps} apps | {enabled} enabled... HMPH!",
         "title": "A-application C-catalogue",
-        "uploadProgress": "U-uploading app icon to ImgBB"
+        "uploadProgress": "U-uploading app icon to ImgBB",
+        "batchModeSubtitle": "Bulk Operation Mode - {n} staged changes, b-baka!",
+        "stagedChanges": {
+          "title": "Staged Changes",
+          "subtitle": "There are {n} staged changes during this bulk operation, I guess...",
+          "empty": "No staged changes... hmph!",
+          "unstage": "Unstage",
+          "unstageAll": "Unstage All",
+          "valueEnabled": "Enabled",
+          "valueDisabled": "Disabled"
+        },
+        "selectionOptions": {
+          "title": "Selection Options",
+          "selectAll": "Select All",
+          "deselectAll": "Deselect All",
+          "selectInverted": "Select Inverted",
+          "affectedByFilters": "Selection is affected by filters, baka"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "Customize expressions for app detection...",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED...",
       "dark": "D-dark...",
       "light": "L-light..."
-    }
+    },
+    "allApps": "All Apps",
+    "disabledOnly": "Disabled Only"
   },
   "labels": {
     "activityStatus": "A-activity S-status",

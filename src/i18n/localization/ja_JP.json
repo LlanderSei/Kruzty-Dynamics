@@ -365,7 +365,24 @@
         "search": "アプリを検索...",
         "subtitle": "{apps} 件のアプリ | {enabled} 件有効",
         "title": "アプリケーションカタログ",
-        "uploadProgress": "アプリアイコンをImgBBにアップロード中"
+        "uploadProgress": "アプリアイコンをImgBBにアップロード中",
+        "batchModeSubtitle": "一括操作モード - {n} 件のステージ変更",
+        "stagedChanges": {
+          "title": "ステージ変更",
+          "subtitle": "この一括操作中に {n} 件のステージ変更があります。",
+          "empty": "ステージ変更はありません。",
+          "unstage": "取り消し",
+          "unstageAll": "すべて取り消し",
+          "valueEnabled": "有効",
+          "valueDisabled": "無効"
+        },
+        "selectionOptions": {
+          "title": "選択オプション",
+          "selectAll": "すべて選択",
+          "deselectAll": "選択を解除",
+          "selectInverted": "選択を反転",
+          "affectedByFilters": "選択はフィルターの影響を受けます"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "アプリ検出用の式をカスタマイズします。",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "ダーク",
       "light": "ライト"
-    }
+    },
+    "allApps": "すべてのアプリ",
+    "disabledOnly": "無効のみ"
   },
   "labels": {
     "activityStatus": "アクティビティステータス",

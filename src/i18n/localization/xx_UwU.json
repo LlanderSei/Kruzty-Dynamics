@@ -365,7 +365,24 @@
         "search": "Seawch appwications uwu...",
         "subtitle": "{apps} apps | {enabled} enabwed uwu",
         "title": "Appwication Catawogue uwu",
-        "uploadProgress": "Upwoading app icon to ImgBB uwu"
+        "uploadProgress": "Upwoading app icon to ImgBB uwu",
+        "batchModeSubtitle": "Bulk Operation Mode - {n} staged changes uwu",
+        "stagedChanges": {
+          "title": "Staged Changes",
+          "subtitle": "There are {n} staged changes during this bulk operation owo",
+          "empty": "No staged changes ^w^",
+          "unstage": "Unstage",
+          "unstageAll": "Unstage All",
+          "valueEnabled": "Enabled~",
+          "valueDisabled": "Disabled~"
+        },
+        "selectionOptions": {
+          "title": "Selection Options",
+          "selectAll": "Select All",
+          "deselectAll": "Deselect All",
+          "selectInverted": "Select Inverted",
+          "affectedByFilters": "Selection is affected by filters owo"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "Customize expwessions fow app detection uwu.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED uwu",
       "dark": "Dawk uwu",
       "light": "Wight uwu"
-    }
+    },
+    "allApps": "All Apps",
+    "disabledOnly": "Disabled Only"
   },
   "labels": {
     "activityStatus": "Activity Status uwu",

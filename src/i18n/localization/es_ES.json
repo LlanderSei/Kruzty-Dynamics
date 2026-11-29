@@ -365,7 +365,24 @@
         "search": "Buscar aplicaciones...",
         "subtitle": "{apps} aplicaciones | {enabled} habilitadas",
         "title": "Catálogo de aplicaciones",
-        "uploadProgress": "Subir el icono de una aplicación a ImgBB"
+        "uploadProgress": "Subir el icono de una aplicación a ImgBB",
+        "batchModeSubtitle": "Modo de operación masiva - {n} cambios preparados",
+        "stagedChanges": {
+          "title": "Cambios preparados",
+          "subtitle": "Hay {n} cambios preparados durante esta operación masiva.",
+          "empty": "Sin cambios preparados.",
+          "unstage": "Quitar",
+          "unstageAll": "Quitar todos",
+          "valueEnabled": "Activado",
+          "valueDisabled": "Desactivado"
+        },
+        "selectionOptions": {
+          "title": "Opciones de selección",
+          "selectAll": "Seleccionar todo",
+          "deselectAll": "Deseleccionar todo",
+          "selectInverted": "Selección invertida",
+          "affectedByFilters": "La selección se ve afectada por los filtros"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "Personaliza las expresiones para detectar aplicaciones.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "Oscuro",
       "light": "Claro"
-    }
+    },
+    "allApps": "Todas las aplicaciones",
+    "disabledOnly": "Solo deshabilitadas"
   },
   "labels": {
     "activityStatus": "Estado de actividad",

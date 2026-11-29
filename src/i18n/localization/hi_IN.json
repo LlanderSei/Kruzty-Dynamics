@@ -365,7 +365,24 @@
         "search": "एप्लिकेशन खोजें...",
         "subtitle": "{apps} ऐप्स | {enabled} सक्षम",
         "title": "एप्लिकेशन कैटलॉग",
-        "uploadProgress": "ImgBB पर ऐप आइकन अपलोड हो रहा है"
+        "uploadProgress": "ImgBB पर ऐप आइकन अपलोड हो रहा है",
+        "batchModeSubtitle": "बल्क ऑपरेशन मोड - {n} स्टेज किए गए बदलाव",
+        "stagedChanges": {
+          "title": "स्टेज किए गए बदलाव",
+          "subtitle": "इस बल्क ऑपरेशन के दौरान {n} स्टेज किए गए बदलाव हैं।",
+          "empty": "कोई स्टेज किया गया बदलाव नहीं।",
+          "unstage": "हटाएँ",
+          "unstageAll": "सभी हटाएँ",
+          "valueEnabled": "सक्षम",
+          "valueDisabled": "अक्षम"
+        },
+        "selectionOptions": {
+          "title": "चयन विकल्प",
+          "selectAll": "सभी चुनें",
+          "deselectAll": "चयन हटाएँ",
+          "selectInverted": "उल्टा चयन",
+          "affectedByFilters": "चयन फ़िल्टर से प्रभावित होता है"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "ऐप पहचान के लिए अभिव्यक्तियाँ अनुकूलित करें।",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "डार्क",
       "light": "लाइट"
-    }
+    },
+    "allApps": "सभी ऐप्स",
+    "disabledOnly": "केवल अक्षम"
   },
   "labels": {
     "activityStatus": "गतिविधि स्थिति",

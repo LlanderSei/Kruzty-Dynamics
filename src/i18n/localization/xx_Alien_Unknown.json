@@ -365,7 +365,24 @@
         "search": "₳₱₱Ⱡł₵₳₮łØ₦ ₴Ɇ₳Ɽ₵Ⱨ...",
         "subtitle": "{apps} apps | {enabled} enabled",
         "title": "₳₱₱Ⱡł₵₳₮łØ₦ ₵₳₮₳ⱠØ₲ɄɆ",
-        "uploadProgress": "₳₱₱ ł₵Ø₦ ImgBB ₦ØØⱤĐ"
+        "uploadProgress": "₳₱₱ ł₵Ø₦ ImgBB ₦ØØⱤĐ",
+        "batchModeSubtitle": "Blip Bulk Mode - {n} blop changes",
+        "stagedChanges": {
+          "title": "Blop Changes",
+          "subtitle": "There are {n} blop changes during this blip operation.",
+          "empty": "No blop changes.",
+          "unstage": "Unblop",
+          "unstageAll": "Unblop All",
+          "valueEnabled": "Blopped",
+          "valueDisabled": "Unblopped"
+        },
+        "selectionOptions": {
+          "title": "Selection Blip",
+          "selectAll": "Blop All",
+          "deselectAll": "Unblop All",
+          "selectInverted": "Blop Inverted",
+          "affectedByFilters": "Selection affected by blip filters"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "₦ØØⱤĐ ₳₱₱ ₮Ɽ₳₵Ɇ ₦ɆɆĐⱠ.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "Đ₳Ɽ₭",
       "light": "Ⱡł₲Ⱨ₮"
-    }
+    },
+    "allApps": "All Blops",
+    "disabledOnly": "Unblopped Only"
   },
   "labels": {
     "activityStatus": "₳₵₮łVł₮Ɏ ₴₮₳₮Ʉ₴",

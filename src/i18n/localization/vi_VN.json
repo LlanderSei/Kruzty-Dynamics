@@ -365,7 +365,24 @@
         "search": "Tìm kiếm ứng dụng...",
         "subtitle": "{apps} ứng dụng | {enabled} đã bật",
         "title": "Danh mục ứng dụng",
-        "uploadProgress": "Đang tải biểu tượng ứng dụng lên ImgBB"
+        "uploadProgress": "Đang tải biểu tượng ứng dụng lên ImgBB",
+        "batchModeSubtitle": "Chế độ thao tác hàng loạt - {n} thay đổi đã chuẩn bị",
+        "stagedChanges": {
+          "title": "Thay đổi đã chuẩn bị",
+          "subtitle": "Có {n} thay đổi đã chuẩn bị trong lần thao tác hàng loạt này.",
+          "empty": "Không có thay đổi đã chuẩn bị.",
+          "unstage": "Hoàn tác",
+          "unstageAll": "Hoàn tác tất cả",
+          "valueEnabled": "Bật",
+          "valueDisabled": "Tắt"
+        },
+        "selectionOptions": {
+          "title": "Tùy chọn chọn",
+          "selectAll": "Chọn tất cả",
+          "deselectAll": "Bỏ chọn tất cả",
+          "selectInverted": "Chọn đảo ngược",
+          "affectedByFilters": "Việc chọn bị ảnh hưởng bởi bộ lọc"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "Tùy chỉnh biểu thức để phát hiện ứng dụng.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "Tối",
       "light": "Sáng"
-    }
+    },
+    "allApps": "Tất cả ứng dụng",
+    "disabledOnly": "Chỉ bị tắt"
   },
   "labels": {
     "activityStatus": "Trạng thái hoạt động",

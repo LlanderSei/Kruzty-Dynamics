@@ -365,7 +365,24 @@
         "search": "Поиск приложений...",
         "subtitle": "{apps} приложений | {enabled} включено",
         "title": "Каталог приложений",
-        "uploadProgress": "Загрузка значка приложения в ImgBB"
+        "uploadProgress": "Загрузка значка приложения в ImgBB",
+        "batchModeSubtitle": "Режим пакетной операции — {n} подготовленных изменений",
+        "stagedChanges": {
+          "title": "Подготовленные изменения",
+          "subtitle": "Во время этой пакетной операции подготовлено изменений: {n}.",
+          "empty": "Нет подготовленных изменений.",
+          "unstage": "Отменить",
+          "unstageAll": "Отменить все",
+          "valueEnabled": "Включено",
+          "valueDisabled": "Отключено"
+        },
+        "selectionOptions": {
+          "title": "Параметры выбора",
+          "selectAll": "Выбрать все",
+          "deselectAll": "Снять выбор",
+          "selectInverted": "Инвертировать выбор",
+          "affectedByFilters": "Выбор зависит от фильтров"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "Настройте выражения для обнаружения приложений.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "Тёмная",
       "light": "Светлая"
-    }
+    },
+    "allApps": "Все приложения",
+    "disabledOnly": "Только отключённые"
   },
   "labels": {
     "activityStatus": "Статус активности",

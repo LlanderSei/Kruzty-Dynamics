@@ -365,7 +365,24 @@
         "search": "Pretraži aplikacije...",
         "subtitle": "{apps} aplikacija | {enabled} omogućeno",
         "title": "Katalog aplikacija",
-        "uploadProgress": "Prijenos ikone aplikacije na ImgBB"
+        "uploadProgress": "Prijenos ikone aplikacije na ImgBB",
+        "batchModeSubtitle": "Način skupne obrade - {n} pripremljenih promjena",
+        "stagedChanges": {
+          "title": "Pripremljene promjene",
+          "subtitle": "Tijekom ove skupne obrade ima {n} pripremljenih promjena.",
+          "empty": "Nema pripremljenih promjena.",
+          "unstage": "Poništi",
+          "unstageAll": "Poništi sve",
+          "valueEnabled": "Omogućeno",
+          "valueDisabled": "Onemogućeno"
+        },
+        "selectionOptions": {
+          "title": "Opcije odabira",
+          "selectAll": "Odaberi sve",
+          "deselectAll": "Poništi odabir",
+          "selectInverted": "Inverzni odabir",
+          "affectedByFilters": "Odabir je pod utjecajem filtra"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "Prilagodite izraze za otkrivanje aplikacija.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "Tamna",
       "light": "Svijetla"
-    }
+    },
+    "allApps": "Sve aplikacije",
+    "disabledOnly": "Samo onemogućene"
   },
   "labels": {
     "activityStatus": "Status aktivnosti",

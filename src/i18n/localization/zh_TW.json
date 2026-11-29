@@ -365,7 +365,24 @@
         "search": "搜尋應用程式...",
         "subtitle": "{apps} 個應用程式 | {enabled} 個已啟用",
         "title": "應用程式目錄",
-        "uploadProgress": "正在上傳應用程式圖示至 ImgBB"
+        "uploadProgress": "正在上傳應用程式圖示至 ImgBB",
+        "batchModeSubtitle": "批次操作模式 - {n} 個暫存變更",
+        "stagedChanges": {
+          "title": "暫存變更",
+          "subtitle": "此批次操作中有 {n} 個暫存變更。",
+          "empty": "沒有暫存變更。",
+          "unstage": "復原",
+          "unstageAll": "全部復原",
+          "valueEnabled": "已啟用",
+          "valueDisabled": "已停用"
+        },
+        "selectionOptions": {
+          "title": "選擇選項",
+          "selectAll": "全選",
+          "deselectAll": "取消全選",
+          "selectInverted": "反選",
+          "affectedByFilters": "選擇會受篩選器影響"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "自訂應用程式偵測的運算式。",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "深色",
       "light": "淺色"
-    }
+    },
+    "allApps": "所有應用程式",
+    "disabledOnly": "僅已停用"
   },
   "labels": {
     "activityStatus": "活動狀態",

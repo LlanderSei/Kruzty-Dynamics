@@ -365,7 +365,24 @@
         "search": "Search applications...",
         "subtitle": "{apps} apps | {enabled} enabled",
         "title": "Application Catalogue",
-        "uploadProgress": "Uploadin' app icon to ImgBB"
+        "uploadProgress": "Uploadin' app icon to ImgBB",
+        "batchModeSubtitle": "Bulk Operation Mode - {n} staged changes, matey",
+        "stagedChanges": {
+          "title": "Staged Changes",
+          "subtitle": "There be {n} staged changes durin' this bulk operation.",
+          "empty": "No staged changes, arrr.",
+          "unstage": "Unstage",
+          "unstageAll": "Unstage All",
+          "valueEnabled": "Aye",
+          "valueDisabled": "Nay"
+        },
+        "selectionOptions": {
+          "title": "Selection Options",
+          "selectAll": "Select All",
+          "deselectAll": "Deselect All",
+          "selectInverted": "Select Inverted",
+          "affectedByFilters": "Selection be affected by filters"
+        }
       },
       "statusFieldConfig": {
         "subtitle": "Customize expressions fer app detection.",
@@ -497,7 +514,9 @@
       "amoled": "AMOLED",
       "dark": "Dark",
       "light": "Light"
-    }
+    },
+    "allApps": "All Apps",
+    "disabledOnly": "Disabled Only"
   },
   "labels": {
     "activityStatus": "Activity Status",
