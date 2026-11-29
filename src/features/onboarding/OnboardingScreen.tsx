@@ -68,7 +68,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete }
         addAccount({ ...account, socialSdkLinked: true, isActive: accounts.length === 0 })
       }
       window.dispatchEvent(new CustomEvent('kd-presence-config-changed', {
-        detail: { activeAccountId: accounts.length === 0 ? account.id : activeAccount?.id || undefined },
+        detail: { activeAccountIds: accounts.length === 0 ? [account.id] : (activeAccount ? [activeAccount.id] : []) },
       }))
       setActiveModal(null)
       setLoginError('')
@@ -115,7 +115,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete }
       window.removeEventListener('discordSocialLoginError', handleSocialLoginError)
       window.removeEventListener('discordTokenCaptured', handleCaptured)
     }
-  }, [accounts, addAccount, activeAccount?.id])
+  }, [accounts, addAccount, activeAccount])
 
   // Listen for Discord OAuth2 token from popup callback (web/dev mode)
   useEffect(() => {

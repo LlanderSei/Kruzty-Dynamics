@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "Thêm tài khoản",
             "switch": "Chuyển đổi",
-            "unuse": "Bỏ sử dụng"
+            "unuse": "Bỏ sử dụng",
+            "add": "Thêm",
+            "added": "Đã thêm"
           },
           "activePresence": "Hiện diện hoạt động",
           "modal": {

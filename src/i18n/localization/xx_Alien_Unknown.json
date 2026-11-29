@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "₳₵₵ØⱤĐ ₦ɆɆĐⱠ",
             "switch": "₴₩ł₮₵Ⱨ",
-            "unuse": "₦Ø₦Ɇ"
+            "unuse": "₦Ø₦Ɇ",
+            "add": "Blop",
+            "added": "Blopped"
           },
           "activePresence": "₳₵₵ØⱤĐ ₱ⱤØ₴Ɇ₦₵Ɇ",
           "modal": {

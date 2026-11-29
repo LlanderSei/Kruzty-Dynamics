@@ -6,8 +6,9 @@ internal object DiscordSocialSdkNative {
   }
 
   external fun initialize(applicationId: Long)
-  external fun connect(accessToken: String)
+  external fun connectAccount(accountId: String, accessToken: String)
   external fun updatePresence(
+    accountId: String,
     name: String,
     details: String,
     state: String,
@@ -21,7 +22,9 @@ internal object DiscordSocialSdkNative {
     endTimestamp: Long,
     buttons: Array<String>,
   )
-  external fun setOnlineStatus(status: Int)
-  external fun clearPresence()
+  external fun setOnlineStatus(accountId: String, status: Int)
+  external fun clearPresence(accountId: String)
+  external fun clearAllPresence()
+  external fun disconnectAccount(accountId: String)
   external fun disconnect()
 }

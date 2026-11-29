@@ -2,141 +2,137 @@
 
 import android.content.Context
 import android.util.Log
-import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.Executors
 
 internal object DiscordSocialPublisher {
-  private const val TAG = "KruztyDynamics"
-  private val executor = Executors.newSingleThreadExecutor()
-  private var connectedAccountId = ""
-  private var connectedAccessToken = ""
-  private var warnedMissingSdk = false
+  private const val TAG = "KruztyDynamicsPresence"
+  private val es = Executors.newSingleThreadExecutor()
+  private val connectedTokens = mutableMapOf<String, String>()
 
   fun publish(context: Context, config: JSONObject, state: JSONObject) {
-    if (!BuildConfig.DISCORD_SOCIAL_SDK_AVAILABLE) {
-      if (!warnedMissingSdk) {
-        Log.i(TAG, "Discord Social SDK Android package is not installed; presence publishing is unavailable")
-        warnedMissingSdk = true
-      }
-      return
-    }
-    val accountId = config.optString("activeAccountId")
-    if (accountId.isBlank()) {
-      executor.execute {
-        runCatching { DiscordSocialSdkNative.clearPresence() }
-        connectedAccountId = ""
-      }
-      return
-    }
-    executor.execute {
+    val appContext = context.applicationContext
+    es.execute {
       try {
-        val token = DiscordSocialAuth.getFreshAccessToken(context.applicationContext, accountId)
-        if (token.isNullOrBlank()) {
-          Log.w(TAG, "Selected Discord account has no valid Social SDK authorization")
+        val accountIds = presenceAccountIds(config)
+        if (accountIds.isEmpty()) {
+          disconnectStaleAccounts(emptyList())
           return@execute
         }
-        if (connectedAccountId != accountId || connectedAccessToken != token) {
-          log("info", "Discord SDK connection requested: accountId=$accountId token=Bearer [REDACTED]")
-          runCatching { DiscordSocialSdkNative.clearPresence() }
-          DiscordSocialSdkNative.initialize(DiscordSocialAuth.APPLICATION_ID.toLong())
-          DiscordSocialSdkNative.connect(token)
-          connectedAccountId = accountId
-          connectedAccessToken = token
+        for (accountId in accountIds) {
+          val token = DiscordSocialAuth.getFreshAccessToken(appContext, accountId)
+          if (token.isNullOrBlank()) {
+            log("warn", "Selected Discord account has no valid Social SDK authorization: account=$accountId")
+            continue
+          }
+          if (connectedTokens[accountId] != token) {
+            log("info", "Discord SDK connection requested: accountId=$accountId token=Bearer [REDACTED]")
+            runCatching { DiscordSocialSdkNative.clearPresence(accountId) }
+            DiscordSocialSdkNative.initialize(DiscordSocialAuth.APPLICATION_ID.toLong())
+            DiscordSocialSdkNative.connectAccount(accountId, token)
+            connectedTokens[accountId] = token
+          }
+          publishForAccount(appContext, config, state, accountId)
         }
-        val appSettings = config.optJSONObject("appSettings") ?: JSONObject()
-        val status = state.optString("discordStatus")
-          .ifBlank { appSettings.optString("globalActivityStatus", "online") }
-        val statusCode = when (status.lowercase()) {
-          "online" -> 0
-          "offline" -> 1
-          "idle" -> 3
-          "dnd" -> 4
-          "invisible" -> 5
-          "streaming" -> 6
-          else -> -1
-        }
-        if (statusCode >= 0) {
-          log("info", "Discord online status send: value=$status sdkCode=$statusCode")
-          DiscordSocialSdkNative.setOnlineStatus(statusCode)
-        }
-        if (!state.optBoolean("active", true) || state.optString("domain") == "idle") {
-          DiscordSocialSdkNative.clearPresence()
-          return@execute
-        }
-        val mediaDuration = state.optLong("mediaDurationMs", 0L)
-        val mediaPosition = state.optLong("mediaPositionMs", 0L)
-        val isPlaying = state.optString("domain") == "media" && state.optString("playbackState") == "Playing"
-        val mediaStartedAt = System.currentTimeMillis() - mediaPosition.coerceAtLeast(0L)
-        val start = if (isPlaying) mediaStartedAt / 1000L else state.optLong("sessionStartedAt", 0L) / 1000L
-        val end = if (isPlaying && mediaDuration > 0L) {
-          (mediaStartedAt + mediaDuration) / 1000L
-        } else 0L
-        val buttons = state.optJSONArray("buttons") ?: JSONArray()
-        val serializedButtons = Array(minOf(buttons.length(), 2)) { index ->
-          val button = buttons.optJSONObject(index) ?: JSONObject()
-          button.optString("label") + "\n" + button.optString("url")
-        }
-        val packageName = state.optString("packageName")
-        val isMedia = state.optString("domain") == "media"
-        val activityName = state.optString("title").ifBlank { state.optString("appName") }.limitPresenceText()
-        val activityDetails = state.optString("details").limitPresenceText()
-        val activityState = state.optString("state").limitPresenceText()
-        val largeText = state.optString("bigText")
-        val configuredBigImage = state.optString("bigImage")
-        val bigImage = if (
-          configuredBigImage.isBlank() || configuredBigImage == packageName
-        ) "kruztydynamicsicon" else configuredBigImage
-        DiscordSocialSdkNative.updatePresence(
-          activityName,
-          activityDetails,
-          activityState,
-          bigImage,
-          largeText,
-          state.optString("smallImage"),
-          state.optString("smallText"),
-          state.optInt("activityType", 0),
-          state.optString("platform", "Android"),
-          start,
-          end,
-          serializedButtons,
-        )
-        log("info", "Discord presence send: domain=${state.optString("domain")} activityType=${state.optInt("activityType", 0)} platform=${state.optString("platform", "Android")} header='${activityName}' title='${activityDetails}' state='${activityState}' assetTooltip='${largeText}' imageConfigured=${bigImage.isNotBlank()} buttons=${serializedButtons.size}")
-      } catch (error: Exception) {
-        log("error", "Discord Social SDK presence send failed: ${error.javaClass.simpleName}: ${error.message ?: "no details"}")
+        disconnectStaleAccounts(accountIds)
+      } catch (e: Exception) {
+        Log.e(TAG, "Failed to publish rich presence", e)
+        log("error", "Failed to publish rich presence: ${e.javaClass.simpleName}")
       }
+    }
+  }
+
+  private fun presenceAccountIds(config: JSONObject): List<String> {
+    val array = config.optJSONArray("activeAccountIds")
+    if (array != null) {
+      return (0 until array.length()).mapNotNull { array.optString(it).takeIf(String::isNotBlank) }
+    }
+    return listOfNotNull(config.optString("activeAccountId").takeIf(String::isNotBlank))
+  }
+
+  private fun disconnectStaleAccounts(keep: List<String>) {
+    val stale = connectedTokens.keys - keep.toSet()
+    for (accountId in stale) {
+      runCatching { DiscordSocialSdkNative.disconnectAccount(accountId) }
+      connectedTokens.remove(accountId)
+      log("info", "Discord SDK account disconnected: accountId=$accountId")
+    }
+  }
+
+  private fun publishForAccount(context: Context, config: JSONObject, state: JSONObject, accountId: String) {
+    val appSettings = config.optJSONObject("appSettings") ?: JSONObject()
+    val status = state.optString("discordStatus")
+      .ifBlank { appSettings.optString("globalActivityStatus", "online") }
+    val statusCode = when (status.lowercase()) {
+      "online" -> 0
+      "offline" -> 1
+      "idle" -> 3
+      "dnd" -> 4
+      "invisible" -> 5
+      "streaming" -> 6
+      else -> -1
+    }
+    if (statusCode >= 0) {
+      log("info", "Discord online status send: account=$accountId value=$status sdkCode=$statusCode")
+      DiscordSocialSdkNative.setOnlineStatus(accountId, statusCode)
+    }
+
+    if (!state.optBoolean("active", true) || state.optString("domain") == "idle") {
+      DiscordSocialSdkNative.clearPresence(accountId)
+      log("info", "Discord presence cleared: account=$accountId")
+      return
+    }
+
+    val domain = state.optString("domain")
+    val activityType = when (domain) {
+      "media" -> if (state.optString("mediaType") == "video") 3 else 2
+      else -> state.optInt("activityType", 0)
+    }
+    val platform = state.optString("platform").ifBlank { "Android" }
+    val assetTooltip = state.optString("bigText")
+    val smallImage = state.optString("smallImage")
+    val smallText = state.optString("smallText")
+    val largeImage = state.optString("iconUrl")
+    val buttons = state.optJSONArray("buttons")
+    val buttonValues = Array(minOf(buttons?.length() ?: 0, 2)) { index ->
+      val button = buttons?.optJSONObject(index)
+      "${button?.optString("label").orEmpty()}\n${button?.optString("url").orEmpty()}"
+    }
+
+    DiscordSocialSdkNative.updatePresence(
+      accountId,
+      state.optString("title"),
+      state.optString("details"),
+      state.optString("state"),
+      largeImage,
+      assetTooltip,
+      smallImage,
+      smallText,
+      activityType,
+      platform,
+      state.optLong("sessionStartedAt"),
+      state.optLong("timeRemainingEndsAt"),
+      buttonValues,
+    )
+    log(
+      "info",
+      "Discord presence send: account=$accountId domain=$domain activityType=$activityType platform=$platform header='${state.optString("title")}' title='${state.optString("details")}' state='${state.optString("state")}' assetTooltip='$assetTooltip' imageConfigured=${largeImage.isNotBlank()} buttons=${buttonValues.size}"
+    )
+  }
+
+  fun stop() {
+    es.execute {
+      runCatching { DiscordSocialSdkNative.disconnect() }
+      connectedTokens.clear()
     }
   }
 
   private fun log(level: String, message: String) {
-    val safeMessage = message
-      .replace(Regex("(?i)(api[_-]?key|access[_-]?token|refresh[_-]?token|authorization|client[_-]?secret)([=:\\s]+)[^\\s,;]+")) { match ->
-        "${match.groupValues[1]}${match.groupValues[2]}[REDACTED]"
-      }
-      .replace(Regex("(?i)([?&](?:key|api_key|access_token|refresh_token)=)[^&#\\s]+")) { match -> "${match.groupValues[1]}[REDACTED]" }
-      .replace(Regex("(?i)Bearer\\s+[A-Za-z0-9._-]{20,}"), "Bearer [REDACTED]")
-      .replace(Regex("[A-Za-z0-9_-]{20,}\\.[A-Za-z0-9_-]{6,}\\.[A-Za-z0-9_-]{20,}"), "[REDACTED]")
     when (level) {
-      "error" -> Log.e(TAG, safeMessage)
-      "warn" -> Log.w(TAG, safeMessage)
-      else -> Log.i(TAG, safeMessage)
+      "error" -> Log.e(TAG, message)
+      "warn" -> Log.w(TAG, message)
+      else -> Log.i(TAG, message)
     }
-    MainActivity.dispatchServiceEvent("dynamicsLog", JSONObject().put("level", level).put("message", safeMessage))
-  }
-
-  fun stop() {
-    if (!BuildConfig.DISCORD_SOCIAL_SDK_AVAILABLE) return
-    executor.execute {
-      runCatching { DiscordSocialSdkNative.clearPresence() }
-      runCatching { DiscordSocialSdkNative.disconnect() }
-      connectedAccountId = ""
-      connectedAccessToken = ""
-    }
-  }
-
-  private fun String.limitPresenceText(): String {
-    if (codePointCount(0, length) <= 128) return this
-    val end = offsetByCodePoints(0, 125)
-    return substring(0, end) + "..."
+    MainActivity.dispatchSdkLog(level, message)
   }
 }

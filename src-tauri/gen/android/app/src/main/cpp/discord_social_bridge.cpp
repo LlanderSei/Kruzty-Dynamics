@@ -5,27 +5,34 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <map>
 #include <memory>
 #include <mutex>
 #include <optional>
 #include <regex>
 #include <string>
 #include <thread>
-#include <vector>
 
 namespace {
 constexpr const char* kTag = "KruztyDynamicsSDK";
 std::mutex gMutex;
-std::unique_ptr<discordpp::Client> gClient;
+uint64_t gApplicationId = 0;
 JavaVM* gJavaVm = nullptr;
 jclass gMainActivityClass = nullptr;
 jmethodID gDispatchSdkLog = nullptr;
 std::thread gCallbackThread;
 std::atomic<bool> gCallbacksRunning{false};
-std::atomic<bool> gReady{false};
-discordpp::Activity gPendingActivity{};
-bool gHasPendingActivity = false;
-std::optional<discordpp::StatusType> gPendingOnlineStatus;
+
+struct ClientState {
+  std::unique_ptr<discordpp::Client> client;
+  std::atomic<bool> ready{false};
+  discordpp::Activity pendingActivity{};
+  bool hasPendingActivity = false;
+  std::optional<discordpp::StatusType> pendingOnlineStatus;
+};
+
+std::map<std::string, std::unique_ptr<ClientState>> gClients;
+
 std::string safeError(std::string error);
 
 void emitDiagnostic(const char* level, const std::string& message) {
@@ -53,19 +60,19 @@ void emitDiagnostic(const char* level, const std::string& message) {
   if (attached) gJavaVm->DetachCurrentThread();
 }
 
-void setOnlineStatus(discordpp::StatusType status) {
-  if (!gClient || !gReady.load()) return;
-  gClient->SetOnlineStatus(status, [](discordpp::ClientResult result) {
+void setOnlineStatus(ClientState& state, const std::string& accountId, discordpp::StatusType status) {
+  if (!state.client || !state.ready.load()) return;
+  state.client->SetOnlineStatus(status, [accountId](discordpp::ClientResult result) {
     if (!result.Successful()) {
-      const auto message = std::string("Online status update failed: type=") +
-        std::to_string(static_cast<int>(result.Type())) +
+      const auto message = std::string("Online status update failed: account=") + accountId +
+        " type=" + std::to_string(static_cast<int>(result.Type())) +
         " status=" + std::to_string(static_cast<int>(result.Status())) +
         " code=" + std::to_string(result.ErrorCode()) +
         " response=" + safeError(result.Error());
       emitDiagnostic("warn", message);
     } else {
-      emitDiagnostic("info", "Discord SDK online status accepted: status=" +
-        std::to_string(static_cast<int>(result.Status())) + " response=" + safeError(result.ResponseBody()));
+      emitDiagnostic("info", "Discord SDK online status accepted: account=" + accountId +
+        " status=" + std::to_string(static_cast<int>(result.Status())) + " response=" + safeError(result.ResponseBody()));
     }
   });
 }
@@ -96,31 +103,63 @@ void startCallbacks() {
   });
 }
 
-void updatePending() {
-  if (gClient && gReady.load() && gPendingOnlineStatus.has_value()) {
-    setOnlineStatus(*gPendingOnlineStatus);
-    gPendingOnlineStatus.reset();
+void updatePending(ClientState& state, const std::string& accountId) {
+  if (!state.client || !state.ready.load()) return;
+  if (state.pendingOnlineStatus.has_value()) {
+    setOnlineStatus(state, accountId, *state.pendingOnlineStatus);
+    state.pendingOnlineStatus.reset();
   }
-  if (gClient && gReady.load() && gHasPendingActivity) {
-    emitDiagnostic("info", "Discord SDK gateway ready; sending rich presence update");
-    gClient->UpdateRichPresence(gPendingActivity, [](discordpp::ClientResult result) {
+  if (state.hasPendingActivity) {
+    emitDiagnostic("info", "Discord SDK gateway ready; sending rich presence update for account=" + accountId);
+    state.client->UpdateRichPresence(state.pendingActivity, [accountId](discordpp::ClientResult result) {
       if (!result.Successful()) {
-        const auto message = std::string("Rich presence update failed: type=") +
-          std::to_string(static_cast<int>(result.Type())) +
+        const auto message = std::string("Rich presence update failed: account=") + accountId +
+          " type=" + std::to_string(static_cast<int>(result.Type())) +
           " status=" + std::to_string(static_cast<int>(result.Status())) +
           " code=" + std::to_string(result.ErrorCode()) +
           " retryable=" + (result.Retryable() ? "true" : "false") +
           " error=" + safeError(result.Error());
         emitDiagnostic("warn", message);
       } else {
-        emitDiagnostic("info", "Discord SDK presence accepted: status=" +
-          std::to_string(static_cast<int>(result.Status())) + " response=" + safeError(result.ResponseBody()));
+        emitDiagnostic("info", "Discord SDK presence accepted: account=" + accountId +
+          " status=" + std::to_string(static_cast<int>(result.Status())) + " response=" + safeError(result.ResponseBody()));
       }
     });
   }
 }
 
+ClientState& getOrCreateClient(const std::string& accountId) {
+  auto it = gClients.find(accountId);
+  if (it == gClients.end()) {
+    auto state = std::make_unique<ClientState>();
+    state->client = std::make_unique<discordpp::Client>();
+    state->client->SetApplicationId(gApplicationId);
+    // Capture accountId by value and look the state up under the mutex when the
+    // callback fires. Never capture a raw ClientState pointer: clients are kept
+    // alive for the whole process lifetime, but the map entry must be resolved
+    // defensively in case the callback races with a disconnect.
+    state->client->SetStatusChangedCallback([accountId](discordpp::Client::Status status, discordpp::Client::Error error, int32_t detail) {
+      std::lock_guard<std::mutex> callbackLock(gMutex);
+      auto stateIt = gClients.find(accountId);
+      if (stateIt == gClients.end()) return;
+      ClientState& state = *stateIt->second;
+      state.ready.store(status == discordpp::Client::Status::Ready);
+      emitDiagnostic("info", std::string("Discord SDK gateway state changed: account=") + accountId +
+        " state=" + std::to_string(static_cast<int>(status)) + " ready=" + (state.ready.load() ? "true" : "false") +
+        " error=" + std::to_string(static_cast<int>(error)) + " detail=" + std::to_string(detail));
+      if (error != discordpp::Client::Error::None) {
+        const auto message = std::string("Discord SDK status error: account=") + accountId +
+          " error=" + std::to_string(static_cast<int>(error)) + " detail=" + std::to_string(detail);
+        __android_log_write(ANDROID_LOG_WARN, kTag, message.c_str());
+      }
+      updatePending(state, accountId);
+    });
+    it = gClients.emplace(accountId, std::move(state)).first;
+  }
+  return *it->second;
 }
+
+}  // namespace
 
 extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void*) {
   gJavaVm = vm;
@@ -140,50 +179,43 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void*) {
 extern "C" JNIEXPORT void JNICALL
 Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_initialize(JNIEnv*, jobject, jlong applicationId) {
   std::lock_guard<std::mutex> lock(gMutex);
-  if (!gClient) {
-    gClient = std::make_unique<discordpp::Client>();
-    gClient->SetApplicationId(static_cast<uint64_t>(applicationId));
-    gClient->SetStatusChangedCallback([](discordpp::Client::Status status, discordpp::Client::Error error, int32_t detail) {
-      gReady.store(status == discordpp::Client::Status::Ready);
-      emitDiagnostic("info", std::string("Discord SDK gateway state changed: state=") +
-        std::to_string(static_cast<int>(status)) + " ready=" + (gReady.load() ? "true" : "false") +
-        " error=" + std::to_string(static_cast<int>(error)) + " detail=" + std::to_string(detail));
-      if (error != discordpp::Client::Error::None) {
-        const auto message = std::string("Discord SDK status error: error=") +
-          std::to_string(static_cast<int>(error)) + " detail=" + std::to_string(detail);
-        __android_log_write(ANDROID_LOG_WARN, kTag, message.c_str());
-      }
-      std::lock_guard<std::mutex> callbackLock(gMutex);
-      updatePending();
-    });
-  }
+  gApplicationId = static_cast<uint64_t>(applicationId);
   startCallbacks();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_connect(JNIEnv* env, jobject, jstring accessToken) {
+Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_connectAccount(JNIEnv* env, jobject, jstring accountId, jstring accessToken) {
+  const std::string id = toString(env, accountId);
   const std::string token = toString(env, accessToken);
+  if (id.empty() || token.empty()) return;
   std::lock_guard<std::mutex> lock(gMutex);
-  if (!gClient || token.empty()) return;
-  gClient->UpdateToken(discordpp::AuthorizationTokenType::Bearer, token, [](discordpp::ClientResult result) {
+  if (gApplicationId == 0) {
+    emitDiagnostic("warn", "Discord SDK connect requested before initialize; ignoring account=" + id);
+    return;
+  }
+  ClientState& state = getOrCreateClient(id);
+  state.client->UpdateToken(discordpp::AuthorizationTokenType::Bearer, token, [id](discordpp::ClientResult result) {
     if (!result.Successful()) {
-      const auto message = std::string("Discord authorization token rejected: type=") +
-        std::to_string(static_cast<int>(result.Type())) +
+      const auto message = std::string("Discord authorization token rejected: account=") + id +
+        " type=" + std::to_string(static_cast<int>(result.Type())) +
         " status=" + std::to_string(static_cast<int>(result.Status())) +
         " code=" + std::to_string(result.ErrorCode());
       __android_log_write(ANDROID_LOG_WARN, kTag, message.c_str());
       return;
     }
     std::lock_guard<std::mutex> callbackLock(gMutex);
-    if (gClient) gClient->Connect();
+    auto it = gClients.find(id);
+    if (it != gClients.end() && it->second->client) it->second->client->Connect();
   });
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_updatePresence(
-  JNIEnv* env, jobject, jstring name, jstring details, jstring state,
+  JNIEnv* env, jobject, jstring accountId, jstring name, jstring details, jstring state,
   jstring largeImage, jstring largeText, jstring smallImage, jstring smallText,
   jint activityType, jstring supportedPlatform, jlong startTimestamp, jlong endTimestamp, jobjectArray buttonValues) {
+  const std::string id = toString(env, accountId);
+  if (id.empty()) return;
   discordpp::Activity activity{};
   activity.SetType(static_cast<discordpp::ActivityTypes>(std::clamp(activityType, 0, 5)));
   const auto platform = toString(env, supportedPlatform);
@@ -233,35 +265,70 @@ Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_updatePresence(
   }
 
   std::lock_guard<std::mutex> lock(gMutex);
-  gPendingActivity = std::move(activity);
-  gHasPendingActivity = true;
-  updatePending();
+  ClientState& clientState = getOrCreateClient(id);
+  clientState.pendingActivity = std::move(activity);
+  clientState.hasPendingActivity = true;
+  updatePending(clientState, id);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_setOnlineStatus(JNIEnv*, jobject, jint status) {
+Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_setOnlineStatus(JNIEnv* env, jobject, jstring accountId, jint status) {
+  const std::string id = toString(env, accountId);
+  if (id.empty()) return;
   std::lock_guard<std::mutex> lock(gMutex);
-  const auto boundedStatus = std::clamp(status, 0, 6);
-  gPendingOnlineStatus = static_cast<discordpp::StatusType>(boundedStatus);
-  updatePending();
+  ClientState& clientState = getOrCreateClient(id);
+  clientState.pendingOnlineStatus = static_cast<discordpp::StatusType>(std::clamp(status, 0, 6));
+  updatePending(clientState, id);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_clearPresence(JNIEnv*, jobject) {
+Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_clearPresence(JNIEnv* env, jobject, jstring accountId) {
+  const std::string id = toString(env, accountId);
   std::lock_guard<std::mutex> lock(gMutex);
-  gHasPendingActivity = false;
-  if (gClient && gReady.load()) gClient->ClearRichPresence();
+  auto it = gClients.find(id);
+  if (it == gClients.end()) return;
+  ClientState& clientState = *it->second;
+  clientState.hasPendingActivity = false;
+  if (clientState.client && clientState.ready.load()) clientState.client->ClearRichPresence();
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_clearAllPresence(JNIEnv*, jobject) {
+  std::lock_guard<std::mutex> lock(gMutex);
+  for (auto& [id, state] : gClients) {
+    state->hasPendingActivity = false;
+    if (state->client && state->ready.load()) state->client->ClearRichPresence();
+  }
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_disconnectAccount(JNIEnv* env, jobject, jstring accountId) {
+  const std::string id = toString(env, accountId);
+  std::lock_guard<std::mutex> lock(gMutex);
+  auto it = gClients.find(id);
+  if (it == gClients.end()) return;
+  // Keep the client (and its callback registration) alive for the process
+  // lifetime: destroying it while the SDK callback pump may still invoke the
+  // status callback is a use-after-free. Disconnect + clear is enough; a later
+  // connectAccount reuses the same client with a fresh token.
+  it->second->hasPendingActivity = false;
+  it->second->ready.store(false);
+  if (it->second->client) {
+    it->second->client->ClearRichPresence();
+    it->second->client->Disconnect();
+  }
+  emitDiagnostic("info", "Discord SDK account disconnected: account=" + id);
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_disconnect(JNIEnv*, jobject) {
-  {
-    std::lock_guard<std::mutex> lock(gMutex);
-    gHasPendingActivity = false;
-    gReady.store(false);
-    if (gClient) {
-      gClient->ClearRichPresence();
-      gClient->Disconnect();
+  std::lock_guard<std::mutex> lock(gMutex);
+  for (auto& [id, state] : gClients) {
+    state->hasPendingActivity = false;
+    state->ready.store(false);
+    if (state->client) {
+      state->client->ClearRichPresence();
+      state->client->Disconnect();
     }
   }
 }

@@ -201,6 +201,14 @@ class KruztyDynamicsService : Service() {
     publishState(state, artwork)
   }
 
+  private fun presenceAccountIds(config: JSONObject): List<String> {
+    val array = config.optJSONArray("activeAccountIds")
+    if (array != null) {
+      return (0 until array.length()).mapNotNull { array.optString(it).takeIf(String::isNotBlank) }
+    }
+    return listOfNotNull(config.optString("activeAccountId").takeIf(String::isNotBlank))
+  }
+
   private fun publishState(state: JSONObject, mediaArtwork: Bitmap? = null) {
     val fingerprint = listOf(
       state.optString("domain"), state.optString("packageName"), state.optString("title"),
@@ -209,7 +217,7 @@ class KruztyDynamicsService : Service() {
       state.optString("smallText"), state.optString("smallImage"), state.optString("bigText"), state.optString("appName"),
       state.optString("discordStatus"), state.optString("platform"),
       state.optString("mediaType"), state.optString("buttons"),
-      config.optString("activeAccountId"),
+      presenceAccountIds(config).joinToString(","),
     ).joinToString("|")
     if (fingerprint == lastFingerprint) return
     lastFingerprint = fingerprint
@@ -709,7 +717,7 @@ class KruztyDynamicsService : Service() {
     val appConfig = config.optJSONObject("appConfig") ?: JSONObject()
     val mediaConfig = config.optJSONObject("mediaConfig") ?: JSONObject()
     val settings = config.optJSONObject("appSettings") ?: JSONObject()
-    emitLog("info", "Service configuration loaded: enabledProfiles=$enabled totalProfiles=${profiles.length()} mediaEnabled=${mediaConfig.optBoolean("enabled", true)} mediaScope=${mediaConfig.optString("mediaScope", "all")} mediaPriority=${mediaConfig.optString("priorityMode", "priority-media")} activityType=${activityTypeName(settings.optInt("globalActivityType", 0))} activityStatus=${settings.optString("globalActivityStatus", "online")} accountSelected=${settings.optString("activeAccountId").isNotBlank()}")
+    emitLog("info", "Service configuration loaded: enabledProfiles=$enabled totalProfiles=${profiles.length()} mediaEnabled=${mediaConfig.optBoolean("enabled", true)} mediaScope=${mediaConfig.optString("mediaScope", "all")} mediaPriority=${mediaConfig.optString("priorityMode", "priority-media")} activityType=${activityTypeName(settings.optInt("globalActivityType", 0))} activityStatus=${settings.optString("globalActivityStatus", "online")} presenceAccounts=${presenceAccountIds(config).size}")
     emitLog("info", "App presence config: outsidePolicy=${appConfig.optString("outsidePolicy", "freeze")} timestampStrategy=${appConfig.optString("timestampStrategy", "persistent")} fields=${appFields.toSafeTemplateSummary()}")
     emitLog("info", "Media presence config: enabled=${mediaConfig.optBoolean("enabled", true)} priority=${mediaConfig.optString("priorityMode", "priority-media")} pausedResolution=${mediaConfig.optString("pausedResolution", "show-paused")} activityTypeMode=${mediaConfig.optString("activityTypeMode", "auto-adaptive")} fields=${mediaFields.toSafeTemplateSummary()}")
     emitLog("info", "Notification projection config: fields=${notificationFields.toSafeTemplateSummary()}")

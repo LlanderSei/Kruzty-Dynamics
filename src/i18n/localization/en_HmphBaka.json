@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "A-add Account...",
             "switch": "S-switch it, baka, hmph!!...",
-            "unuse": "U-unuse... B-baka, you have someone else that's why you're unusing me?? HMPH!..."
+            "unuse": "U-unuse... B-baka, you have someone else that's why you're unusing me?? HMPH!...",
+            "add": "Add, b-baka!",
+            "added": "Added, obviously"
           },
           "activePresence": "A-active P-presence...",
           "modal": {

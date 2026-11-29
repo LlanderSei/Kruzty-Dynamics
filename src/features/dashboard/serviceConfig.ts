@@ -8,7 +8,7 @@ export function notifyServiceConfigChanged() {
   window.dispatchEvent(new Event('kd-presence-config-changed'))
 }
 
-export function collectPresenceConfig(activeAccountId?: string) {
+export function collectPresenceConfig(activeAccountIds?: string[]) {
   const read = (key: string) => {
     try {
       return JSON.parse(localStorage.getItem(key) || '{}')
@@ -47,6 +47,6 @@ export function collectPresenceConfig(activeAccountId?: string) {
     appSettings,
     language: appSettings.language || 'English (US)',
     imageLinks: read('kd_presence_image_links'),
-    activeAccountId: activeAccountId || '',
+    activeAccountIds: activeAccountIds ?? [],
   })
 }

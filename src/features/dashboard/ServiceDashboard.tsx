@@ -24,7 +24,7 @@ import { useTranslation } from '../../i18n/useTranslation'
 const SERVICE_STATE_STORAGE_KEY = 'kd_presence_service_enabled'
 
 interface ServiceDashboardProps {
-  activeAccountId?: string
+  presenceAccountIds?: string[]
   onNavigateToCatalogue?: () => void
   onNavigateToAppStatusFields?: () => void
   onNavigateToAppPresenceConfig?: () => void
@@ -56,7 +56,7 @@ interface ServiceDashboardProps {
 }
 
 export const ServiceDashboard: React.FC<ServiceDashboardProps> = ({
-  activeAccountId,
+  presenceAccountIds,
   onNavigateToCatalogue,
   onNavigateToAppStatusFields,
   onNavigateToAppPresenceConfig,
@@ -124,7 +124,7 @@ export const ServiceDashboard: React.FC<ServiceDashboardProps> = ({
     const bridge = (window as Window & { AndroidNativeBridge?: { startPresenceService?: (config: string) => void; stopPresenceService?: () => void } }).AndroidNativeBridge
     try {
       if (nextState) {
-        bridge?.startPresenceService?.(collectPresenceConfig(activeAccountId))
+        bridge?.startPresenceService?.(collectPresenceConfig(presenceAccountIds))
       } else {
         bridge?.stopPresenceService?.()
       }

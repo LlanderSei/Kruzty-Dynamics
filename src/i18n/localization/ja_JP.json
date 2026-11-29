@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "アカウントを追加",
             "switch": "切り替え",
-            "unuse": "使用解除"
+            "unuse": "使用解除",
+            "add": "追加",
+            "added": "追加済み"
           },
           "activePresence": "アクティブなプレゼンス",
           "modal": {

@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "Magdagdag ng Account",
             "switch": "Palitan",
-            "unuse": "Huwag Gamitin"
+            "unuse": "Huwag Gamitin",
+            "add": "Idagdag",
+            "added": "Naidagdag na"
           },
           "activePresence": "Aktibong Presensya",
           "modal": {

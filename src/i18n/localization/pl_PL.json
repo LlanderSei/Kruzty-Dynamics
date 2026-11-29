@@ -106,7 +106,9 @@
           "buttons": {
             "addAccount": "Dodaj konto",
             "switch": "Przełącz",
-            "unuse": "Wyłącz"
+            "unuse": "Wyłącz",
+            "add": "Dodaj",
+            "added": "Dodano"
           },
           "activePresence": "Aktywna obecność",
           "modal": {
