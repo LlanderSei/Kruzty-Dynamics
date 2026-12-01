@@ -448,7 +448,20 @@
         "title": "Konfiguracja obecności multimediów",
         "typeResolution": {
           "title": "Rozwiązywanie typów multimediów",
-          "desc": "Jak klasyfikowane są aktywności słuchania i oglądania"
+          "desc": "Jak klasyfikowane są aktywności słuchania i oglądania",
+          "modal": {
+            "title": "Rozdzielczość typu mediów",
+            "details": {
+              "autoAdaptive": "Wykrywa typ mediów: muzyka i audio są wyświetlane jako Słuchanie, wideo jako Oglądanie.",
+              "profileOverride": "Każda aplikacja medialna podąża za typem aktywności ze swojego profilu.",
+              "perApp": "Wybrane aplikacje podążają za profilem (Nadpisanie profilu) lub przełączają Słuchanie i Oglądanie co 5 sekund (Przełączanie typu); pozostałe używają automatycznej adaptacji."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Nie wybrano aplikacji.",
+          "available": "Dostępne aplikacje",
+          "movedToast": "{app} przeniesiono z drugiej listy."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Automatycznie adaptacyjny (Domyślnie)",
-      "profileOverride": "Zastąpienie profilu aplikacji"
+      "profileOverride": "Zastąpienie profilu aplikacji",
+      "perApp": "Konfiguracja per aplikacja",
+      "cycling": "Przełączanie typu mediów"
     },
     "pausedResolution": {
       "fallbackApp": "Wróć do wykrytej aplikacji",

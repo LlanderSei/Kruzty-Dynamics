@@ -448,7 +448,20 @@
         "title": "Media Pwesence Configuwashun uwu",
         "typeResolution": {
           "title": "Media Type Wesowution uwu",
-          "desc": "How wistening vs watching activities awe cwassified uwu"
+          "desc": "How wistening vs watching activities awe cwassified uwu",
+          "modal": {
+            "title": "Media Type Resolution uwu",
+            "details": {
+              "autoAdaptive": "Detects the media type: music and audio show as Listening, video as Watching owo",
+              "profileOverride": "Each media app follows its app profile's activity type uwu",
+              "perApp": "Selected apps follow their profile (Profile Override) or alternate Listening and Watching every 5 seconds (Type Cycling); the rest use Auto-Adaptive owo"
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "No apps selected ^w^",
+          "available": "Available Apps",
+          "movedToast": "Moved {app} from the other list ^w^"
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Auto-Adaptive (Defauwt) uwu",
-      "profileOverride": "App Pwofiwe Ovewwide uwu"
+      "profileOverride": "App Pwofiwe Ovewwide uwu",
+      "perApp": "Per-App Config uwu",
+      "cycling": "Media Type Cycling owo"
     },
     "pausedResolution": {
       "fallbackApp": "Fawwback to Detected App uwu",

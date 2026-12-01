@@ -448,7 +448,20 @@
         "title": "Media Presence Configuration",
         "typeResolution": {
           "title": "Media Type Resolution",
-          "desc": "Listening un watching activities — how classified'va"
+          "desc": "Listening un watching activities — how classified'va",
+          "modal": {
+            "title": "Glorp Type Resolution",
+            "details": {
+              "autoAdaptive": "Glorp-detects glorp type: glorp and blop be Glorp-listening, zlorp be Glorp-watching.",
+              "profileOverride": "Each glorp-app follows its glorp-profile glorp type.",
+              "perApp": "Selected gllorp follow profile (Glorp Override) or alternate every 5 glorp-seconds (Glorp Cycle); rest use Glorp-adaptive."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "No zlorp selected.",
+          "available": "Available Zlorp",
+          "movedToast": "{app} glorp-moved from other glorp-list."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Auto-Adaptive (Default)",
-      "profileOverride": "App Profile Override"
+      "profileOverride": "App Profile Override",
+      "perApp": "Glorp Per-Zlorp",
+      "cycling": "Glorp Type Cycle"
     },
     "pausedResolution": {
       "fallbackApp": "Fallback to Detected App",

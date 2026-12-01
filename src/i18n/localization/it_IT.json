@@ -448,7 +448,20 @@
         "title": "Configurazione Presence media",
         "typeResolution": {
           "title": "Risoluzione tipo di media",
-          "desc": "Come vengono classificate le attività di ascolto e visione"
+          "desc": "Come vengono classificate le attività di ascolto e visione",
+          "modal": {
+            "title": "Risoluzione tipo di media",
+            "details": {
+              "autoAdaptive": "Rileva il tipo di media: musica e audio vengono mostrati come In ascolto, i video come Guardando.",
+              "profileOverride": "Ogni app multimediale segue il tipo di attività del suo profilo applicativo.",
+              "perApp": "Le app selezionate seguono il profilo (Sostituzione profilo) o alternano In ascolto e Guardando ogni 5 secondi (Ciclo tipo); le altre usano la risoluzione automatica."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Nessuna applicazione selezionata.",
+          "available": "Applicazioni disponibili",
+          "movedToast": "{app} spostato dall'altra lista."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Auto-adattivo (Predefinito)",
-      "profileOverride": "Sostituzione profilo app"
+      "profileOverride": "Sostituzione profilo app",
+      "perApp": "Configurazione per app",
+      "cycling": "Ciclo tipo di media"
     },
     "pausedResolution": {
       "fallbackApp": "Fallback all'app rilevata",

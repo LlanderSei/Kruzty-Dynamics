@@ -448,7 +448,20 @@
         "title": "Medya Durumu Yapılandırması",
         "typeResolution": {
           "title": "Medya Türü Çözümlemesi",
-          "desc": "Dinleme ve izleme etkinliklerinin nasıl sınıflandırıldığı"
+          "desc": "Dinleme ve izleme etkinliklerinin nasıl sınıflandırıldığı",
+          "modal": {
+            "title": "Medya türü çözünürlüğü",
+            "details": {
+              "autoAdaptive": "Medya türünü algılar: müzik ve ses Dinleme, video İzleme olarak gösterilir.",
+              "profileOverride": "Her medya uygulaması kendi uygulama profilinin etkinlik türünü izler.",
+              "perApp": "Seçili uygulamalar profillerini izler (Profil geçersiz kılma) veya 5 saniyede bir Dinleme ve İzleme arasında geçiş yapar (Tür geçişi); diğerleri otomatik adaptasyonu kullanır."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Seçili uygulama yok.",
+          "available": "Kullanılabilir uygulamalar",
+          "movedToast": "{app} diğer listeden taşındı."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Otomatik Uyarlanabilir (Varsayılan)",
-      "profileOverride": "Uygulama Profili Geçersiz Kılma"
+      "profileOverride": "Uygulama Profili Geçersiz Kılma",
+      "perApp": "Uygulama başına yapılandırma",
+      "cycling": "Medya türü geçişi"
     },
     "pausedResolution": {
       "fallbackApp": "Algılanan Uygulamaya Geri Dön",

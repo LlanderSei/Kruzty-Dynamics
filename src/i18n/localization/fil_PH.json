@@ -448,7 +448,20 @@
         "title": "Config ng Presensya ng Media",
         "typeResolution": {
           "title": "Pagkilala sa Uri ng Media",
-          "desc": "Paano inuuri ang pakikinig at panonood"
+          "desc": "Paano inuuri ang pakikinig at panonood",
+          "modal": {
+            "title": "Media type resolution",
+            "details": {
+              "autoAdaptive": "Dine-detect ang uri ng media: ang musika at audio ay ipinapakita bilang Pakikinig, ang video bilang Panonood.",
+              "profileOverride": "Bawat media app ay sumusunod sa uri ng aktibidad ng app profile nito.",
+              "perApp": "Ang mga napiling app ay sumusunod sa profile (Profile override) o nagpapalit Pakikinig at Panonood bawat 5 segundo (Type cycle); ang iba ay gumagamit ng auto-adaptive."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Walang napiling app.",
+          "available": "Mga available na app",
+          "movedToast": "Inilipat ang {app} mula sa ibang listahan."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Awtomatikong Umiaangkop (Kawani)",
-      "profileOverride": "Override ng Profile ng App"
+      "profileOverride": "Override ng Profile ng App",
+      "perApp": "Bawat-app na configuration",
+      "cycling": "Pag-ikot ng uri ng media"
     },
     "pausedResolution": {
       "fallbackApp": "Gamitin ang Natukoy na App",

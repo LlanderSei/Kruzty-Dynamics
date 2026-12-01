@@ -448,7 +448,20 @@
         "title": "Configuração de Presença de Mídia",
         "typeResolution": {
           "title": "Resolução de Tipo de Mídia",
-          "desc": "Como as atividades de ouvir e assistir são classificadas"
+          "desc": "Como as atividades de ouvir e assistir são classificadas",
+          "modal": {
+            "title": "Resolução de tipo de mídia",
+            "details": {
+              "autoAdaptive": "Detecta o tipo de mídia: música e áudio aparecem como Ouvindo, vídeo como Assistindo.",
+              "profileOverride": "Cada app de mídia segue o tipo de atividade do seu perfil.",
+              "perApp": "Os apps selecionados seguem o perfil (Substituição de perfil) ou alternam Ouvindo e Assistindo a cada 5 segundos (Alternância de tipo); os demais usam a adaptação automática."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Nenhum aplicativo selecionado.",
+          "available": "Aplicativos disponíveis",
+          "movedToast": "{app} movido da outra lista."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Auto-Adaptável (Padrão)",
-      "profileOverride": "Substituição de Perfil de Aplicativo"
+      "profileOverride": "Substituição de Perfil de Aplicativo",
+      "perApp": "Configuração por aplicativo",
+      "cycling": "Alternância de tipo de mídia"
     },
     "pausedResolution": {
       "fallbackApp": "Reverter para Aplicativo Detectado",

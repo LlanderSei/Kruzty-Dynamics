@@ -448,7 +448,20 @@
         "title": "Konfigurasi Presence Media",
         "typeResolution": {
           "title": "Resolusi Jenis Media",
-          "desc": "Bagaimana aktivitas mendengarkan vs menonton diklasifikasikan"
+          "desc": "Bagaimana aktivitas mendengarkan vs menonton diklasifikasikan",
+          "modal": {
+            "title": "Resolusi jenis media",
+            "details": {
+              "autoAdaptive": "Mendeteksi jenis media: musik dan audio ditampilkan sebagai Mendengarkan, video sebagai Menonton.",
+              "profileOverride": "Setiap aplikasi media mengikuti jenis aktivitas profil aplikasinya.",
+              "perApp": "Aplikasi terpilih mengikuti profilnya (Penggantian profil) atau bergantian Mendengarkan dan Menonton setiap 5 detik (Perputaran jenis); sisanya menggunakan adaptasi otomatis."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Tidak ada aplikasi dipilih.",
+          "available": "Aplikasi tersedia",
+          "movedToast": "{app} dipindahkan dari daftar lain."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Adaptif Otomatis (Default)",
-      "profileOverride": "Penimpaan Profil Aplikasi"
+      "profileOverride": "Penimpaan Profil Aplikasi",
+      "perApp": "Konfigurasi per aplikasi",
+      "cycling": "Perputaran jenis media"
     },
     "pausedResolution": {
       "fallbackApp": "Fallback ke Aplikasi Terdeteksi",

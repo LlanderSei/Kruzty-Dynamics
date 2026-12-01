@@ -448,7 +448,20 @@
         "title": "Konfiguration der Medienpräsenz",
         "typeResolution": {
           "title": "Medientyp-Auflösung",
-          "desc": "Wie Hör- und Sehaktivitäten klassifiziert werden"
+          "desc": "Wie Hör- und Sehaktivitäten klassifiziert werden",
+          "modal": {
+            "title": "Medientypauflösung",
+            "details": {
+              "autoAdaptive": "Erkennt den Medientyp: Musik und Audio werden als Hören angezeigt, Video als Ansehen.",
+              "profileOverride": "Jede Medien-App folgt dem Aktivitätstyp aus ihrem Anwendungsprofil.",
+              "perApp": "Ausgewählte Apps folgen ihrem Profil (App-Profil-Überschreibung) oder wechseln alle 5 Sekunden zwischen Hören und Ansehen (Medientyp-Wechsel); alle anderen nutzen die automatische Anpassung."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Keine Anwendungen ausgewählt.",
+          "available": "Verfügbare Anwendungen",
+          "movedToast": "{app} aus der anderen Liste verschoben."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Automatisch adaptiv (Standard)",
-      "profileOverride": "Überschreiben des App-Profils"
+      "profileOverride": "Überschreiben des App-Profils",
+      "perApp": "Per-App-Konfiguration",
+      "cycling": "Medientyp-Wechsel"
     },
     "pausedResolution": {
       "fallbackApp": "Zur erkannten App wechseln",

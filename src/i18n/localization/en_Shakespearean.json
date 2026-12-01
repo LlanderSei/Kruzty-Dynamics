@@ -448,7 +448,20 @@
         "title": "Media Presence Configuration",
         "typeResolution": {
           "title": "Media Type Resolution",
-          "desc": "How listening vs watching activities are classified"
+          "desc": "How listening vs watching activities are classified",
+          "modal": {
+            "title": "Media Kind Resolution",
+            "details": {
+              "autoAdaptive": "Doth detect the media kind: music and sound art shown as Listening, video as Watching.",
+              "profileOverride": "Each media app doth follow the activity kind set in its app profile.",
+              "perApp": "Selected apps follow their profile (Profile Override) or alternate Listening and Watching every 5 seconds (Kind Rotation); all others use the Adaptive manner."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "No applications selected, good sir.",
+          "available": "Available Applications",
+          "movedToast": "{app} hath been moved from the other list."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Auto-Adaptive (Default)",
-      "profileOverride": "App Profile Override"
+      "profileOverride": "App Profile Override",
+      "perApp": "Per-App Manner",
+      "cycling": "Media Kind Rotation"
     },
     "pausedResolution": {
       "fallbackApp": "Fallback to Detected App",

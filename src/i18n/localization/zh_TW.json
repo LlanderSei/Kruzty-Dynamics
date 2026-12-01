@@ -448,7 +448,20 @@
         "title": "媒體狀態配置",
         "typeResolution": {
           "title": "媒體類型解析",
-          "desc": "如何區分聆聽與觀看活動"
+          "desc": "如何區分聆聽與觀看活動",
+          "modal": {
+            "title": "媒體類型解析",
+            "details": {
+              "autoAdaptive": "偵測媒體類型：音樂和音訊顯示為正在聆聽，影片顯示為正在觀看。",
+              "profileOverride": "每個媒體應用程式遵循其應用程式設定檔中的活動類型。",
+              "perApp": "所選應用程式遵循其設定檔（設定檔覆寫）或每 5 秒在聆聽和觀看之間輪替（類型輪替）；其餘使用自動適應。"
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "未選擇任何應用程式。",
+          "available": "可用應用程式",
+          "movedToast": "{app} 已從另一個清單移出。"
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "自動適應（預設）",
-      "profileOverride": "應用程式設定檔覆寫"
+      "profileOverride": "應用程式設定檔覆寫",
+      "perApp": "依應用程式設定",
+      "cycling": "媒體類型輪替"
     },
     "pausedResolution": {
       "fallbackApp": "回復到偵測到的應用程式",

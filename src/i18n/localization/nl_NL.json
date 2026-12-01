@@ -448,7 +448,20 @@
         "title": "Configuratie mediapresence",
         "typeResolution": {
           "title": "Resolutie mediatype",
-          "desc": "Hoe luister- versus kijkactiviteiten worden geclassificeerd"
+          "desc": "Hoe luister- versus kijkactiviteiten worden geclassificeerd",
+          "modal": {
+            "title": "Mediatype-resolutie",
+            "details": {
+              "autoAdaptive": "Detecteert het mediatype: muziek en audio worden weergegeven als Luisteren, video als Kijken.",
+              "profileOverride": "Elke media-app volgt het activiteitstype uit zijn app-profiel.",
+              "perApp": "Geselecteerde apps volgen hun profiel (Profiel-overschrijving) of wisselen elke 5 seconden tussen Luisteren en Kijken (Mediatype-wissel); de rest gebruikt automatische adaptatie."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Geen apps geselecteerd.",
+          "available": "Beschikbare apps",
+          "movedToast": "{app} verplaatst vanuit de andere lijst."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Automatisch adaptief (standaard)",
-      "profileOverride": "Overschrijving app-profiel"
+      "profileOverride": "Overschrijving app-profiel",
+      "perApp": "Per-app configuratie",
+      "cycling": "Mediatype-wissel"
     },
     "pausedResolution": {
       "fallbackApp": "Terugvallen op gedetecteerde app",

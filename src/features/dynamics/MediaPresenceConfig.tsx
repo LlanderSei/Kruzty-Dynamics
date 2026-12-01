@@ -20,6 +20,22 @@ interface MediaPresenceConfigProps {
 }
 
 const MEDIA_CONFIG_STORAGE_KEY = 'kd_media_presence_config'
+const INSTALLED_APPS_CACHE_KEY = 'kd_installed_apps_cache'
+
+interface InstalledApp {
+  packageName: string
+  systemLabel: string
+  iconBase64?: string
+}
+
+function loadInstalledApps(): InstalledApp[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(INSTALLED_APPS_CACHE_KEY) || '[]')
+    return Array.isArray(parsed) ? parsed as InstalledApp[] : []
+  } catch {
+    return []
+  }
+}
 
 export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
   onBack,
@@ -69,6 +85,29 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
     return 'show-paused'
   })
 
+  const [typeOverrideApps, setTypeOverrideApps] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(MEDIA_CONFIG_STORAGE_KEY)
+      if (saved) {
+        const val = JSON.parse(saved).typeOverrideApps
+        if (Array.isArray(val)) return val.filter((id: unknown): id is string => typeof id === 'string')
+      }
+    } catch {}
+    return []
+  })
+  const [typeCyclingApps, setTypeCyclingApps] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(MEDIA_CONFIG_STORAGE_KEY)
+      if (saved) {
+        const val = JSON.parse(saved).typeCyclingApps
+        if (Array.isArray(val)) return val.filter((id: unknown): id is string => typeof id === 'string')
+      }
+    } catch {}
+    return []
+  })
+  const [typePicker, setTypePicker] = useState<'override' | 'cycling' | null>(null)
+  const [installedApps] = useState<InstalledApp[]>(loadInstalledApps)
+
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -79,15 +118,43 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
           activityTypeMode,
           timeRemaining,
           pausedResolution,
+          typeOverrideApps,
+          typeCyclingApps,
         })
       )
       notifyServiceConfigChanged()
     } catch {}
-  }, [priorityMode, mediaScope, activityTypeMode, timeRemaining, pausedResolution])
+  }, [priorityMode, mediaScope, activityTypeMode, timeRemaining, pausedResolution, typeOverrideApps, typeCyclingApps])
 
-  const [helpModal, setHelpModal] = useState<'priority' | 'paused' | null>(null)
+  const pickerSelected = typePicker === 'cycling' ? typeCyclingApps : typeOverrideApps
+  const pickerOther = typePicker === 'cycling' ? typeOverrideApps : typeCyclingApps
+  const setPickerSelected = typePicker === 'cycling' ? setTypeCyclingApps : setTypeOverrideApps
+  const setPickerOther = typePicker === 'cycling' ? setTypeOverrideApps : setTypeCyclingApps
 
-  useBackHandler(onBack)
+  const togglePickerApp = (packageName: string) => {
+    if (pickerSelected.includes(packageName)) {
+      setPickerSelected(prev => prev.filter(id => id !== packageName))
+    } else {
+      if (pickerOther.includes(packageName)) {
+        const app = installedApps.find(a => a.packageName === packageName)
+        window.dispatchEvent(new CustomEvent('app-toast', {
+          detail: {
+            message: t.subPages.media.presenceConfig.typePicker.movedToast
+              .replace('{app}', app?.systemLabel || packageName),
+          },
+        }))
+      }
+      setPickerSelected(prev => (prev.includes(packageName) ? prev : prev.concat(packageName)))
+      setPickerOther(prev => prev.filter(id => id !== packageName))
+    }
+  }
+
+  const appIcon = (app: InstalledApp): string | null =>
+    app.iconBase64 ? `data:image/png;base64,${app.iconBase64}` : null
+
+  const [helpModal, setHelpModal] = useState<'priority' | 'paused' | 'type' | null>(null)
+
+  useBackHandler(typePicker ? () => setTypePicker(null) : onBack, true)
 
   return (
     <div
@@ -201,11 +268,24 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
               borderColor: 'var(--color-border)',
             }}
           >
-            <div>
-              <span className="text-xs font-bold block">{t.subPages.media.presenceConfig.typeResolution.title}</span>
-              <p className="text-[11px] mt-0.5 leading-snug" style={{ color: 'var(--color-text-muted)' }}>
-                {t.subPages.media.presenceConfig.typeResolution.desc}
-              </p>
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex-1 min-w-0">
+                <span className="text-xs font-bold block">{t.subPages.media.presenceConfig.typeResolution.title}</span>
+                <p className="text-[11px] mt-0.5 leading-snug" style={{ color: 'var(--color-text-muted)' }}>
+                  {t.subPages.media.presenceConfig.typeResolution.desc}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setHelpModal('type')}
+                className="p-1.5 rounded-xl border hover:border-[var(--color-accent)] text-[var(--color-text-muted)] shrink-0 transition-colors"
+                style={{ backgroundColor: 'var(--color-bg-elevated)', borderColor: 'var(--color-border)' }}
+                title={t.subPages.media.presenceConfig.typeResolution.modal.title}
+                aria-label={t.subPages.media.presenceConfig.typeResolution.modal.title}
+              >
+                <HelpCircle className="w-3.5 h-3.5" />
+              </button>
             </div>
 
             <Select
@@ -215,7 +295,46 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
             >
               <option value="auto-adaptive">{t.choices.typeResolution.autoAdaptive}</option>
               <option value="app-profile-override">{t.choices.typeResolution.profileOverride}</option>
+              <option value="per-app">{t.choices.typeResolution.perApp}</option>
             </Select>
+
+            {activityTypeMode === 'per-app' && (
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  className="w-full"
+                  onClick={() => setTypePicker('override')}
+                >
+                  <span className="flex w-full items-center justify-between gap-2">
+                    <span className="truncate">{t.choices.typeResolution.profileOverride}</span>
+                    <span
+                      className="text-[10px] px-1.5 py-0.2 rounded font-medium shrink-0"
+                      style={{ backgroundColor: 'rgba(255,255,255,0.2)', color: '#ffffff' }}
+                    >
+                      {typeOverrideApps.length}
+                    </span>
+                  </span>
+                </Button>
+
+                <Button
+                  variant="primary"
+                  size="sm"
+                  className="w-full"
+                  onClick={() => setTypePicker('cycling')}
+                >
+                  <span className="flex w-full items-center justify-between gap-2">
+                    <span className="truncate">{t.choices.typeResolution.cycling}</span>
+                    <span
+                      className="text-[10px] px-1.5 py-0.2 rounded font-medium shrink-0"
+                      style={{ backgroundColor: 'rgba(255,255,255,0.2)', color: '#ffffff' }}
+                    >
+                      {typeCyclingApps.length}
+                    </span>
+                  </span>
+                </Button>
+              </div>
+            )}
           </div>
 
           {/* Option 4: Time Remaining */}
@@ -349,6 +468,129 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
           <p>
             <strong>{t.choices.pausedResolution.hidePaused}:</strong> {t.subPages.media.presenceConfig.pausedResolution.modal.details.hidePaused}
           </p>
+        </div>
+      </Modal>
+
+      {/* Help Modal: Media Type Resolution */}
+      <Modal
+        isOpen={helpModal === 'type'}
+        onClose={() => setHelpModal(null)}
+        title={t.subPages.media.presenceConfig.typeResolution.modal.title}
+        subtitle={t.subPages.media.presenceConfig.typeResolution.desc}
+        footer={
+          <Button size="sm" variant="primary" onClick={() => setHelpModal(null)}>
+            {t.buttons.understood}
+          </Button>
+        }
+      >
+        <div className="space-y-3 text-xs leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
+          <p>
+            <strong>{t.choices.typeResolution.autoAdaptive}:</strong> {t.subPages.media.presenceConfig.typeResolution.modal.details.autoAdaptive}
+          </p>
+          <p>
+            <strong>{t.choices.typeResolution.profileOverride}:</strong> {t.subPages.media.presenceConfig.typeResolution.modal.details.profileOverride}
+          </p>
+          <p>
+            <strong>{t.choices.typeResolution.perApp}:</strong> {t.subPages.media.presenceConfig.typeResolution.modal.details.perApp}
+          </p>
+        </div>
+      </Modal>
+
+      {/* Picker Modal: App Profile Override / Media Type Cycling */}
+      <Modal
+        isOpen={typePicker !== null}
+        onClose={() => setTypePicker(null)}
+        title={typePicker === 'cycling'
+          ? t.choices.typeResolution.cycling
+          : t.choices.typeResolution.profileOverride}
+        footer={
+          <Button size="sm" variant="outline" onClick={() => setTypePicker(null)}>
+            {t.buttons.close}
+          </Button>
+        }
+      >
+        <div className="space-y-3">
+          {/* Upper section: selected applications */}
+          {pickerSelected.length === 0 ? (
+            <p className="py-3 text-center text-xs" style={{ color: 'var(--color-text-muted)' }}>
+              {t.subPages.media.presenceConfig.typePicker.empty}
+            </p>
+          ) : (
+            <div className="grid grid-cols-4 gap-2">
+              {installedApps
+                .filter(app => pickerSelected.includes(app.packageName))
+                .map(app => (
+                  <button
+                    key={app.packageName}
+                    type="button"
+                    onClick={() => togglePickerApp(app.packageName)}
+                    className="flex flex-col items-center gap-1 cursor-pointer active:scale-95"
+                    title={app.systemLabel}
+                  >
+                    <span
+                      className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border"
+                      style={{ backgroundColor: 'var(--color-bg-elevated)', borderColor: 'var(--color-border)' }}
+                    >
+                      {appIcon(app) ? (
+                        <img src={appIcon(app)!} alt={`${app.systemLabel} icon`} className="h-full w-full object-cover" />
+                      ) : (
+                        <span className="text-sm font-bold" style={{ color: 'var(--color-accent)' }}>
+                          {app.systemLabel.trim().charAt(0).toUpperCase() || '?'}
+                        </span>
+                      )}
+                    </span>
+                    <span className="w-full truncate text-center text-[10px]" style={{ color: 'var(--color-text-muted)' }}>
+                      {app.systemLabel}
+                    </span>
+                  </button>
+                ))}
+            </div>
+          )}
+
+          <div className="border-t" style={{ borderColor: 'var(--color-border)' }} />
+
+          {/* Lower section: available applications */}
+          <p className="text-[11px] font-semibold" style={{ color: 'var(--color-text-muted)' }}>
+            {t.subPages.media.presenceConfig.typePicker.available}
+          </p>
+          {installedApps.length === 0 ? (
+            <p className="py-3 text-center text-xs" style={{ color: 'var(--color-text-muted)' }}>
+              {t.subPages.application.catalogue.androidOnly}
+            </p>
+          ) : (
+            <div className="grid grid-cols-4 gap-2">
+              {installedApps.map(app => {
+                const inThis = pickerSelected.includes(app.packageName)
+                const inOther = pickerOther.includes(app.packageName)
+                return (
+                  <button
+                    key={app.packageName}
+                    type="button"
+                    onClick={() => togglePickerApp(app.packageName)}
+                    className="flex flex-col items-center gap-1 cursor-pointer active:scale-95"
+                    style={{ opacity: inThis ? 0.4 : inOther ? 0.5 : 1 }}
+                    title={app.systemLabel}
+                  >
+                    <span
+                      className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border"
+                      style={{ backgroundColor: 'var(--color-bg-elevated)', borderColor: 'var(--color-border)' }}
+                    >
+                      {appIcon(app) ? (
+                        <img src={appIcon(app)!} alt={`${app.systemLabel} icon`} className="h-full w-full object-cover" />
+                      ) : (
+                        <span className="text-sm font-bold" style={{ color: 'var(--color-accent)' }}>
+                          {app.systemLabel.trim().charAt(0).toUpperCase() || '?'}
+                        </span>
+                      )}
+                    </span>
+                    <span className="w-full truncate text-center text-[10px]" style={{ color: 'var(--color-text-muted)' }}>
+                      {app.systemLabel}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
         </div>
       </Modal>
     </div>

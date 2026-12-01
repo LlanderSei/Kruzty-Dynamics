@@ -448,7 +448,20 @@
         "title": "₥ɆĐł₳ ₱ⱤØ₴Ɇ₦₵Ɇ ₦ɆɆĐⱠ",
         "typeResolution": {
           "title": "₥ɆĐł₳ ₮Ɏ₱Ɇ ₦ØØⱤĐ",
-          "desc": "Ⱡł₴₮Ɇ₦ł₦₲ VɆⱤ₴Ʉ₴ ₩₳₮₵Ⱨł₦₲ ₳₵₮łVł₮łɆ₴ ₵Ⱡ₳₴₴ł₣łɆĐ"
+          "desc": "Ⱡł₴₮Ɇ₦ł₦₲ VɆⱤ₴Ʉ₴ ₩₳₮₵Ⱨł₦₲ ₳₵₮łVł₮łɆ₴ ₵Ⱡ₳₴₴ł₣łɆĐ",
+          "modal": {
+            "title": "Blop Type Resolution",
+            "details": {
+              "autoAdaptive": "Blop-detects blop type: blop and bloop be Blop-listening, blop-video be Blop-watching.",
+              "profileOverride": "Each blop-app follows its blop-profile blop type.",
+              "perApp": "Selected blop follow profile (Blop Override) or alternate every 5 blop-seconds (Blop Cycle); rest use Blop-adaptive."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "No blop selected.",
+          "available": "Available Blop",
+          "movedToast": "{app} blop-moved from other blop-list."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "₳Ʉ₮Ø-₳Đ₳₱₮łVɆ (ĐɆ₣₳ɄⱠ₮)",
-      "profileOverride": "₳₱₱ ₱ⱤØ₣łⱠɆ ØVɆⱤⱤłĐɆ"
+      "profileOverride": "₳₱₱ ₱ⱤØ₣łⱠɆ ØVɆⱤⱤłĐɆ",
+      "perApp": "Blip Per-Blop",
+      "cycling": "Blop Type Cycle"
     },
     "pausedResolution": {
       "fallbackApp": "₣₳ⱠⱠ฿₳₵₭ ₮Ø ₦ØØⱤĐ ₳₱₱",

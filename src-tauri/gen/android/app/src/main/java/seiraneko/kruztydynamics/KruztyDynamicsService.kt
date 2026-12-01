@@ -506,9 +506,30 @@ class KruztyDynamicsService : Service() {
     val discordStatus = resolveDiscordStatus(profile, appSettings)
     val platform = profile?.optString("platform")?.ifBlank { "Android" } ?: "Android"
     val mediaSettings = config.optJSONObject("mediaConfig") ?: JSONObject()
-    val activityType = if (mediaSettings.optString("activityTypeMode", "auto-adaptive") == "app-profile-override" && profile != null) {
-      resolveActivityType(profile.optString("activityType", "global"), appSettings.optInt("globalActivityType", 0))
-    } else if (media.mediaType == "video") 3 else 2
+    val activityTypeMode = mediaSettings.optString("activityTypeMode", "auto-adaptive")
+    val overrideApps = stringSet(mediaSettings.optJSONArray("typeOverrideApps"))
+    val cyclingApps = stringSet(mediaSettings.optJSONArray("typeCyclingApps"))
+    val activityType = when {
+      // Type cycling: alternate Listening <-> Watching every 5s for the apps
+      // whose media type is genuinely indeterminate (browsers, mixed apps).
+      activityTypeMode == "per-app" && cyclingApps.contains(media.packageName) ->
+        if ((System.currentTimeMillis() / MEDIA_TYPE_CYCLE_INTERVAL_MS) % 2L == 0L) 2 else 3
+      activityTypeMode == "app-profile-override" ||
+        (activityTypeMode == "per-app" && overrideApps.contains(media.packageName)) -> {
+        // Fall back to the full profile list (not only enabled profiles) so an
+        // override still applies when the app's catalogue toggle is off.
+        val typeProfile = profile ?: run {
+          val profiles = config.optJSONArray("profiles") ?: JSONArray()
+          (0 until profiles.length()).mapNotNull { profiles.optJSONObject(it) }
+            .firstOrNull { it.optString("packageName") == media.packageName }
+        }
+        if (typeProfile != null) {
+          resolveActivityType(typeProfile.optString("activityType", "global"), appSettings.optInt("globalActivityType", 0))
+        } else if (media.mediaType == "video") 3 else 2
+      }
+      media.mediaType == "video" -> 3
+      else -> 2
+    }
     val bigImage = render(fields.optString("bigImage", "{{HasMediaImage ?? MediaImageUrl : AppImageUrl}}"), values).ifBlank { icon }
     return JSONObject().put("domain", "media").put("packageName", media.packageName)
       .put("title", render(fields.optString("title", "{{AppName}}"), values).ifBlank { appName })
@@ -646,8 +667,19 @@ class KruztyDynamicsService : Service() {
   private fun inferMediaType(packageName: String, genre: String?): String {
     val source = "$packageName ${genre.orEmpty()}".lowercase()
     if (source.contains("youtube music") || source.contains("youtube.music")) return "music"
-    return if (listOf("youtube", "netflix", "video", "twitch", "vimeo", "streaming").any(source::contains)) "video" else "music"
+    // Music/audio hints take priority: a "Video Game Soundtrack" genre or an
+    // audio player package must not be misclassified as video.
+    val musicHints = listOf(
+      "music", "audio", "soundtrack", "song", "spotify", "deezer", "tidal",
+      "soundcloud", "musicolet", "poweramp", "bandcamp", "anthems", "anghami",
+    )
+    if (musicHints.any(source::contains)) return "music"
+    val videoHints = listOf("youtube", "netflix", "twitch", "vimeo", "video", "streaming", "movie", "film")
+    return if (videoHints.any(source::contains)) "video" else "music"
   }
+
+  private fun stringSet(array: JSONArray?): Set<String> =
+    (0 until (array?.length() ?: 0)).mapNotNull { array?.optString(it)?.takeIf(String::isNotBlank) }.toSet()
 
   private fun resolveMediaButtons(fields: JSONObject): JSONArray {
     val buttons = JSONArray()
@@ -801,6 +833,7 @@ class KruztyDynamicsService : Service() {
     private const val NOTIFICATION_ID = 4201
     private const val POLL_INTERVAL_MS = 1800L
     private const val PAUSED_SESSION_MAX_AGE_MS = 90_000L
+    private const val MEDIA_TYPE_CYCLE_INTERVAL_MS = 5000L
     @Volatile var isRunning = false
   }
 }

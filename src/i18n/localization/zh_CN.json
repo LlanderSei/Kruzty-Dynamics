@@ -448,7 +448,20 @@
         "title": "媒体状态配置",
         "typeResolution": {
           "title": "媒体类型解析",
-          "desc": "如何区分收听与观看活动"
+          "desc": "如何区分收听与观看活动",
+          "modal": {
+            "title": "媒体类型解析",
+            "details": {
+              "autoAdaptive": "检测媒体类型：音乐和音频显示为正在收听，视频显示为正在观看。",
+              "profileOverride": "每个媒体应用遵循其应用配置文件中设置的活动类型。",
+              "perApp": "所选应用遵循其配置文件（配置文件覆盖）或每 5 秒在收听和观看之间轮换（类型轮换）；其余应用使用自动适配。"
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "未选择任何应用。",
+          "available": "可用应用",
+          "movedToast": "{app} 已从另一个列表移出。"
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "自动适应（默认）",
-      "profileOverride": "应用档案覆盖"
+      "profileOverride": "应用档案覆盖",
+      "perApp": "按应用配置",
+      "cycling": "媒体类型轮换"
     },
     "pausedResolution": {
       "fallbackApp": "回退到检测到的应用",

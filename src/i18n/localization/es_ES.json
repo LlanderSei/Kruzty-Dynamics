@@ -448,7 +448,20 @@
         "title": "Configuración de la presencia en los medios",
         "typeResolution": {
           "title": "Tipo de medio Resolución",
-          "desc": "Cómo se clasifican las actividades de comprensión auditiva frente a las de comprensión visual"
+          "desc": "Cómo se clasifican las actividades de comprensión auditiva frente a las de comprensión visual",
+          "modal": {
+            "title": "Resolución de tipo de medio",
+            "details": {
+              "autoAdaptive": "Detecta el tipo de medio: la música y el audio se muestran como Escuchando, el video como Viendo.",
+              "profileOverride": "Cada aplicación de medios sigue el tipo de actividad de su perfil de aplicación.",
+              "perApp": "Las aplicaciones seleccionadas siguen su perfil (Anulación de perfil) o alternan Escuchando y Viendo cada 5 segundos (Ciclo de tipo); el resto usa la adaptación automática."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Ninguna aplicación seleccionada.",
+          "available": "Aplicaciones disponibles",
+          "movedToast": "{app} movido desde la otra lista."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Autoadaptativo (predeterminado)",
-      "profileOverride": "Anulación de la configuración de la aplicación"
+      "profileOverride": "Anulación de la configuración de la aplicación",
+      "perApp": "Configuración por aplicación",
+      "cycling": "Ciclo de tipo de medio"
     },
     "pausedResolution": {
       "fallbackApp": "Recurrir a la aplicación detectada",

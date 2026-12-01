@@ -448,7 +448,20 @@
         "title": "Configuration de la présence dans les médias",
         "typeResolution": {
           "title": "Type de support Résolution",
-          "desc": "Comment sont classées les activités d'écoute par rapport aux activités de visionnage"
+          "desc": "Comment sont classées les activités d'écoute par rapport aux activités de visionnage",
+          "modal": {
+            "title": "Résolution du type de média",
+            "details": {
+              "autoAdaptive": "Détecte le type de média : la musique et l'audio s'affichent comme Écoute, la vidéo comme Visionnage.",
+              "profileOverride": "Chaque application multimédia suit le type d'activité de son profil.",
+              "perApp": "Les applications sélectionnées suivent leur profil (Remplacement de profil) ou alternent Écoute et Visionnage toutes les 5 secondes (Rotation du type) ; les autres utilisent l’adaptation automatique."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Aucune application sélectionnée.",
+          "available": "Applications disponibles",
+          "movedToast": "{app} déplacé depuis l'autre liste."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Adaptation automatique (par défaut)",
-      "profileOverride": "Remplacement du profil d'application"
+      "profileOverride": "Remplacement du profil d'application",
+      "perApp": "Configuration par application",
+      "cycling": "Rotation du type de média"
     },
     "pausedResolution": {
       "fallbackApp": "Recours à l'application détectée",

@@ -502,7 +502,20 @@
         },
         "typeResolution": {
           "title": "Media Type Resolution",
-          "desc": "How listening vs watching activities are classified"
+          "desc": "How listening vs watching activities are classified",
+          "modal": {
+            "title": "Media Type Resolution",
+            "details": {
+              "autoAdaptive": "Detects the media type: music and audio show as Listening, video shows as Watching.",
+              "profileOverride": "Every media app follows the activity type set in its application profile.",
+              "perApp": "Chosen apps follow their profile (App Profile Override) or alternate Listening and Watching every 5 seconds (Media Type Cycling); all other apps use Auto-Adaptive."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "No applications selected.",
+          "available": "Available Applications",
+          "movedToast": "{app} moved from the other list."
         },
         "timeRemaining": {
           "title": "Time Remaining",
@@ -632,7 +645,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Auto-Adaptive (Default)",
-      "profileOverride": "App Profile Override"
+      "profileOverride": "App Profile Override",
+      "perApp": "Per-App Configuration",
+      "cycling": "Media Type Cycling"
     },
     "pausedResolution": {
       "showPaused": "Show Paused State (Default)",

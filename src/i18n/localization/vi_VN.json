@@ -448,7 +448,20 @@
         "title": "Cấu hình hiện diện phương tiện",
         "typeResolution": {
           "title": "Phân giải loại phương tiện",
-          "desc": "Cách phân loại hoạt động nghe và xem"
+          "desc": "Cách phân loại hoạt động nghe và xem",
+          "modal": {
+            "title": "Định phân loại phương tiện",
+            "details": {
+              "autoAdaptive": "Phát hiện loại phương tiện: nhạc và âm thanh hiển thị là Đang nghe, video là Đang xem.",
+              "profileOverride": "Mỗi ứng dụng phương tiện tuân theo loại hoạt động trong hồ sơ ứng dụng của nó.",
+              "perApp": "Các ứng dụng đã chọn tuân theo hồ sơ (Ghi đè hồ sơ) hoặc luân phiên Đang nghe và Đang xem mỗi 5 giây (Xoay vòng loại); phần còn lại dùng thích ứng tự động."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "Không có ứng dụng nào được chọn.",
+          "available": "Ứng dụng khả dụng",
+          "movedToast": "Đã chuyển {app} từ danh sách khác."
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "Tự động thích ứng (Mặc định)",
-      "profileOverride": "Ghi đè hồ sơ ứng dụng"
+      "profileOverride": "Ghi đè hồ sơ ứng dụng",
+      "perApp": "Cấu hình theo ứng dụng",
+      "cycling": "Xoay vòng loại phương tiện"
     },
     "pausedResolution": {
       "fallbackApp": "Dự phòng cho ứng dụng được phát hiện",

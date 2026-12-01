@@ -448,7 +448,20 @@
         "title": "M-media P-presence C-configuration",
         "typeResolution": {
           "title": "M-media T-type R-resolution",
-          "desc": "How listening vs watching activities are classified"
+          "desc": "How listening vs watching activities are classified",
+          "modal": {
+            "title": "Media Type Resolution, baka",
+            "details": {
+              "autoAdaptive": "Detects the media type: music and audio show as Listening, video as Watching, obviously.",
+              "profileOverride": "Each media app follows its app profile's activity type, I guess...",
+              "perApp": "Selected apps follow their profile (Profile Override) or alternate Listening and Watching every 5 seconds (Type Cycling); the rest use Auto-Adaptive, baka."
+            }
+          }
+        },
+        "typePicker": {
+          "empty": "No apps selected... hmph!",
+          "available": "Available Apps",
+          "movedToast": "Moved {app} from the other list, hmph!"
         }
       }
     },
@@ -501,7 +514,9 @@
     },
     "typeResolution": {
       "autoAdaptive": "A-auto-A-adaptive (D-default)",
-      "profileOverride": "A-app Profile O-override"
+      "profileOverride": "A-app Profile O-override",
+      "perApp": "Per-App Configuration, baka",
+      "cycling": "Media Type Cycling"
     },
     "pausedResolution": {
       "fallbackApp": "F-fallback to D-detected A-app",

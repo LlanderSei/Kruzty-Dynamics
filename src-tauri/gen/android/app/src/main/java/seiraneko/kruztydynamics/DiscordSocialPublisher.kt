@@ -9,6 +9,7 @@ internal object DiscordSocialPublisher {
   private const val TAG = "KruztyDynamicsPresence"
   private val es = Executors.newSingleThreadExecutor()
   private val connectedTokens = mutableMapOf<String, String>()
+  private val tokenRetryAfter = mutableMapOf<String, Long>()
 
   fun publish(context: Context, config: JSONObject, state: JSONObject) {
     val appContext = context.applicationContext
@@ -20,11 +21,29 @@ internal object DiscordSocialPublisher {
           return@execute
         }
         for (accountId in accountIds) {
-          val token = DiscordSocialAuth.getFreshAccessToken(appContext, accountId)
-          if (token.isNullOrBlank()) {
-            log("warn", "Selected Discord account has no valid Social SDK authorization: account=$accountId")
+          val now = System.currentTimeMillis()
+          val retryAt = tokenRetryAfter[accountId]
+          if (retryAt != null && now < retryAt) continue
+          val token = try {
+            DiscordSocialAuth.getFreshAccessToken(appContext, accountId)
+          } catch (e: Exception) {
+            // One account's token failure (expired/revoked refresh token, HTTP
+            // error) must not black-hole presence for every account: clear the
+            // stale presence for this account and retry it later.
+            log("warn", "Discord token refresh failed: account=$accountId error=${e.javaClass.simpleName}: ${e.message}")
+            tokenRetryAfter[accountId] = now + TOKEN_RETRY_INTERVAL_MS
+            runCatching { DiscordSocialSdkNative.clearPresence(accountId) }
+            connectedTokens.remove(accountId)
             continue
           }
+          if (token.isNullOrBlank()) {
+            log("warn", "Selected Discord account has no valid Social SDK authorization: account=$accountId")
+            tokenRetryAfter[accountId] = now + TOKEN_RETRY_INTERVAL_MS
+            runCatching { DiscordSocialSdkNative.clearPresence(accountId) }
+            connectedTokens.remove(accountId)
+            continue
+          }
+          tokenRetryAfter.remove(accountId)
           if (connectedTokens[accountId] != token) {
             log("info", "Discord SDK connection requested: accountId=$accountId token=Bearer [REDACTED]")
             runCatching { DiscordSocialSdkNative.clearPresence(accountId) }
@@ -37,7 +56,7 @@ internal object DiscordSocialPublisher {
         disconnectStaleAccounts(accountIds)
       } catch (e: Exception) {
         Log.e(TAG, "Failed to publish rich presence", e)
-        log("error", "Failed to publish rich presence: ${e.javaClass.simpleName}")
+        log("error", "Failed to publish rich presence: ${e.javaClass.simpleName} ${e.message}")
       }
     }
   }
@@ -84,10 +103,9 @@ internal object DiscordSocialPublisher {
     }
 
     val domain = state.optString("domain")
-    val activityType = when (domain) {
-      "media" -> if (state.optString("mediaType") == "video") 3 else 2
-      else -> state.optInt("activityType", 0)
-    }
+    // The service already resolves the activity type (auto-adaptive for media
+    // or the app profile override when configured); do not recompute it here.
+    val activityType = state.optInt("activityType", 0)
     // Discord activity timestamps are in SECONDS since epoch. While media is
     // playing, anchor the start to the track position so the duration bar and
     // countdown show the real track time; otherwise use the service timestamp.
@@ -98,9 +116,9 @@ internal object DiscordSocialPublisher {
     val start = if (isPlaying) mediaStartedAt / 1000L else state.optLong("sessionStartedAt", 0L) / 1000L
     val end = if (isPlaying && mediaDuration > 0L) (mediaStartedAt + mediaDuration) / 1000L else 0L
     val platform = state.optString("platform").ifBlank { "Android" }
-    val assetTooltip = state.optString("bigText")
+    val assetTooltip = state.optString("bigText").truncate()
     val smallImage = state.optString("smallImage")
-    val smallText = state.optString("smallText")
+    val smallText = state.optString("smallText").truncate()
     val largeImage = state.optString("iconUrl")
     val buttons = state.optJSONArray("buttons")
     val buttonValues = Array(minOf(buttons?.length() ?: 0, 2)) { index ->
@@ -110,9 +128,9 @@ internal object DiscordSocialPublisher {
 
     DiscordSocialSdkNative.updatePresence(
       accountId,
-      state.optString("title"),
-      state.optString("details"),
-      state.optString("state"),
+      state.optString("title").truncate(),
+      state.optString("details").truncate(),
+      state.optString("state").truncate(),
       largeImage,
       assetTooltip,
       smallImage,
@@ -136,6 +154,14 @@ internal object DiscordSocialPublisher {
     }
   }
 
+  // Discord caps presence text fields; keep them at 125 code points plus a
+  // 3-dot ellipsis (128 total) so nothing is rejected or silently clipped.
+  private fun String.truncate(): String {
+    if (codePointCount(0, length) <= 128) return this
+    val end = offsetByCodePoints(0, 125)
+    return substring(0, end) + "..."
+  }
+
   private fun log(level: String, message: String) {
     when (level) {
       "error" -> Log.e(TAG, message)
@@ -144,4 +170,6 @@ internal object DiscordSocialPublisher {
     }
     MainActivity.dispatchSdkLog(level, message)
   }
+
+  private const val TOKEN_RETRY_INTERVAL_MS = 15 * 60 * 1000L
 }

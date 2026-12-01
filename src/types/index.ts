@@ -47,7 +47,7 @@ export type AppTimestampMode = 'persistent' | 'reset' | 'custom'
 export type PriorityMode = 'priority-media' | 'switches-between'
 export type MediaDetectionScope = 'all' | 'enabled-only'
 
-export type MediaActivityTypeMode = 'auto-adaptive' | 'app-profile-override' // auto-adaptive: 2 (Listening) for music/audio, 3 (Watching) for video
+export type MediaActivityTypeMode = 'auto-adaptive' | 'app-profile-override' | 'per-app' // auto-adaptive: 2 (Listening) for music/audio, 3 (Watching) for video; per-app: typeOverrideApps follow their profile, typeCyclingApps alternate 2<->3 every 5s
 export type PausedMediaResolution = 'show-paused' | 'fallback-app' | 'hide-status'
 
 export interface CustomFallbackConfig {
