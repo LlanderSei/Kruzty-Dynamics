@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Medya türünü algılar: müzik ve ses Dinleme, video İzleme olarak gösterilir.",
               "profileOverride": "Her medya uygulaması kendi uygulama profilinin etkinlik türünü izler.",
-              "perApp": "Seçili uygulamalar profillerini izler (Profil geçersiz kılma) veya 5 saniyede bir Dinleme ve İzleme arasında geçiş yapar (Tür geçişi); diğerleri otomatik adaptasyonu kullanır."
+              "perApp": "Seçili uygulamalar profillerini izler (Profil geçersiz kılma) veya 5 saniyede bir Dinleme ve İzleme arasında geçiş yapar (Tür geçişi); diğerleri otomatik adaptasyonu kullanır.",
+              "cycling": "Seçili uygulamalar 5 sаниyeде bir Dinleme ve İzleme arasında geçiş yapar — tarayıcılar ve karışık medya türlü uygulamalar için faydalıdır."
             }
           }
         },

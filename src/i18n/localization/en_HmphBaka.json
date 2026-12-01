@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Detects the media type: music and audio show as Listening, video as Watching, obviously.",
               "profileOverride": "Each media app follows its app profile's activity type, I guess...",
-              "perApp": "Selected apps follow their profile (Profile Override) or alternate Listening and Watching every 5 seconds (Type Cycling); the rest use Auto-Adaptive, baka."
+              "perApp": "Selected apps follow their profile (Profile Override) or alternate Listening and Watching every 5 seconds (Type Cycling); the rest use Auto-Adaptive, baka.",
+              "cycling": "Chosen apps alternate Listening and Watching every 5 seconds — useful for browsers and mixed-type apps, baka."
             }
           }
         },

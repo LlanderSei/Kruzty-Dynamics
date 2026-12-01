@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Blop-detects blop type: blop and bloop be Blop-listening, blop-video be Blop-watching.",
               "profileOverride": "Each blop-app follows its blop-profile blop type.",
-              "perApp": "Selected blop follow profile (Blop Override) or alternate every 5 blop-seconds (Blop Cycle); rest use Blop-adaptive."
+              "perApp": "Selected blop follow profile (Blop Override) or alternate every 5 blop-seconds (Blop Cycle); rest use Blop-adaptive.",
+              "cycling": "Chosen blop alternate Blop-listening and Blop-watching every 5 blop-seconds — useful for blop-browsers and mixed blop-types."
             }
           }
         },

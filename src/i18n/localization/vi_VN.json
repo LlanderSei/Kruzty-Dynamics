@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Phát hiện loại phương tiện: nhạc và âm thanh hiển thị là Đang nghe, video là Đang xem.",
               "profileOverride": "Mỗi ứng dụng phương tiện tuân theo loại hoạt động trong hồ sơ ứng dụng của nó.",
-              "perApp": "Các ứng dụng đã chọn tuân theo hồ sơ (Ghi đè hồ sơ) hoặc luân phiên Đang nghe và Đang xem mỗi 5 giây (Xoay vòng loại); phần còn lại dùng thích ứng tự động."
+              "perApp": "Các ứng dụng đã chọn tuân theo hồ sơ (Ghi đè hồ sơ) hoặc luân phiên Đang nghe và Đang xem mỗi 5 giây (Xoay vòng loại); phần còn lại dùng thích ứng tự động.",
+              "cycling": "Các ứng dụng đã chọn luân phiên Đang nghe và Đang xem mỗi 5 giây — hữu ích cho trình duyệt và ứng dụng có loại phương tiện hỗn hợp."
             }
           }
         },

@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Detecta o tipo de mídia: música e áudio aparecem como Ouvindo, vídeo como Assistindo.",
               "profileOverride": "Cada app de mídia segue o tipo de atividade do seu perfil.",
-              "perApp": "Os apps selecionados seguem o perfil (Substituição de perfil) ou alternam Ouvindo e Assistindo a cada 5 segundos (Alternância de tipo); os demais usam a adaptação automática."
+              "perApp": "Os apps selecionados seguem o perfil (Substituição de perfil) ou alternam Ouvindo e Assistindo a cada 5 segundos (Alternância de tipo); os demais usam a adaptação automática.",
+              "cycling": "Os apps escolhidos alternam Ouvindo e Assistindo a cada 5 segundos — útil para navegadores e apps com tipos de mídia mistos."
             }
           }
         },

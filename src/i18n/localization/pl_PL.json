@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Wykrywa typ mediów: muzyka i audio są wyświetlane jako Słuchanie, wideo jako Oglądanie.",
               "profileOverride": "Każda aplikacja medialna podąża za typem aktywności ze swojego profilu.",
-              "perApp": "Wybrane aplikacje podążają za profilem (Nadpisanie profilu) lub przełączają Słuchanie i Oglądanie co 5 sekund (Przełączanie typu); pozostałe używają automatycznej adaptacji."
+              "perApp": "Wybrane aplikacje podążają za profilem (Nadpisanie profilu) lub przełączają Słuchanie i Oglądanie co 5 sekund (Przełączanie typu); pozostałe używają automatycznej adaptacji.",
+              "cycling": "Wybrane aplikacje przełączają Słuchanie i Oglądanie co 5 sekund — przydatne w przeglądarkach i aplikacjach o mieszanych typach mediów."
             }
           }
         },

@@ -510,6 +510,12 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
         }
       >
         <div className="space-y-3">
+          <p className="text-[11px] leading-snug" style={{ color: 'var(--color-text-muted)' }}>
+            {typePicker === 'cycling'
+              ? t.subPages.media.presenceConfig.typeResolution.modal.details.cycling
+              : t.subPages.media.presenceConfig.typeResolution.modal.details.profileOverride}
+          </p>
+
           {/* Upper section: selected applications */}
           {pickerSelected.length === 0 ? (
             <p className="py-3 text-center text-xs" style={{ color: 'var(--color-text-muted)' }}>

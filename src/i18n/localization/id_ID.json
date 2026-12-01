@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Mendeteksi jenis media: musik dan audio ditampilkan sebagai Mendengarkan, video sebagai Menonton.",
               "profileOverride": "Setiap aplikasi media mengikuti jenis aktivitas profil aplikasinya.",
-              "perApp": "Aplikasi terpilih mengikuti profilnya (Penggantian profil) atau bergantian Mendengarkan dan Menonton setiap 5 detik (Perputaran jenis); sisanya menggunakan adaptasi otomatis."
+              "perApp": "Aplikasi terpilih mengikuti profilnya (Penggantian profil) atau bergantian Mendengarkan dan Menonton setiap 5 detik (Perputaran jenis); sisanya menggunakan adaptasi otomatis.",
+              "cycling": "Aplikasi pilihan bergantian Mendengarkan dan Menonton setiap 5 detik — berguna untuk browser dan aplikasi dengan jenis media campuran."
             }
           }
         },

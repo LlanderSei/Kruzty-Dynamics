@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Détecte le type de média : la musique et l'audio s'affichent comme Écoute, la vidéo comme Visionnage.",
               "profileOverride": "Chaque application multimédia suit le type d'activité de son profil.",
-              "perApp": "Les applications sélectionnées suivent leur profil (Remplacement de profil) ou alternent Écoute et Visionnage toutes les 5 secondes (Rotation du type) ; les autres utilisent l’adaptation automatique."
+              "perApp": "Les applications sélectionnées suivent leur profil (Remplacement de profil) ou alternent Écoute et Visionnage toutes les 5 secondes (Rotation du type) ; les autres utilisent l’adaptation automatique.",
+              "cycling": "Les applications choisies alternent Écoute et Visionnage toutes les 5 secondes — utile pour les navigateurs et les applications à types de médias mixtes."
             }
           }
         },

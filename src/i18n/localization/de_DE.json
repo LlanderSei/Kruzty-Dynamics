@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Erkennt den Medientyp: Musik und Audio werden als Hören angezeigt, Video als Ansehen.",
               "profileOverride": "Jede Medien-App folgt dem Aktivitätstyp aus ihrem Anwendungsprofil.",
-              "perApp": "Ausgewählte Apps folgen ihrem Profil (App-Profil-Überschreibung) oder wechseln alle 5 Sekunden zwischen Hören und Ansehen (Medientyp-Wechsel); alle anderen nutzen die automatische Anpassung."
+              "perApp": "Ausgewählte Apps folgen ihrem Profil (App-Profil-Überschreibung) oder wechseln alle 5 Sekunden zwischen Hören und Ansehen (Medientyp-Wechsel); alle anderen nutzen die automatische Anpassung.",
+              "cycling": "Ausgewählte Apps wechseln alle 5 Sekunden zwischen Hören und Ansehen – nützlich für Browser und Apps mit gemischten Medientypen."
             }
           }
         },

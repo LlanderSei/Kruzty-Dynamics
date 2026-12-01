@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Dine-detect ang uri ng media: ang musika at audio ay ipinapakita bilang Pakikinig, ang video bilang Panonood.",
               "profileOverride": "Bawat media app ay sumusunod sa uri ng aktibidad ng app profile nito.",
-              "perApp": "Ang mga napiling app ay sumusunod sa profile (Profile override) o nagpapalit Pakikinig at Panonood bawat 5 segundo (Type cycle); ang iba ay gumagamit ng auto-adaptive."
+              "perApp": "Ang mga napiling app ay sumusunod sa profile (Profile override) o nagpapalit Pakikinig at Panonood bawat 5 segundo (Type cycle); ang iba ay gumagamit ng auto-adaptive.",
+              "cycling": "Ang mga napiling app ay nagpapalit Pakikinig at Panonood bawat 5 segundo — kapaki-pakinabang sa mga browser at app na may halo-halong uri ng media."
             }
           }
         },

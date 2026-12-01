@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Detecteert het mediatype: muziek en audio worden weergegeven als Luisteren, video als Kijken.",
               "profileOverride": "Elke media-app volgt het activiteitstype uit zijn app-profiel.",
-              "perApp": "Geselecteerde apps volgen hun profiel (Profiel-overschrijving) of wisselen elke 5 seconden tussen Luisteren en Kijken (Mediatype-wissel); de rest gebruikt automatische adaptatie."
+              "perApp": "Geselecteerde apps volgen hun profiel (Profiel-overschrijving) of wisselen elke 5 seconden tussen Luisteren en Kijken (Mediatype-wissel); de rest gebruikt automatische adaptatie.",
+              "cycling": "Geselecteerde apps wisselen elke 5 seconden tussen Luisteren en Kijken — handig voor browsers en apps met gemengde mediatypes."
             }
           }
         },

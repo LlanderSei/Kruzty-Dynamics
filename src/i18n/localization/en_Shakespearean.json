@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Doth detect the media kind: music and sound art shown as Listening, video as Watching.",
               "profileOverride": "Each media app doth follow the activity kind set in its app profile.",
-              "perApp": "Selected apps follow their profile (Profile Override) or alternate Listening and Watching every 5 seconds (Kind Rotation); all others use the Adaptive manner."
+              "perApp": "Selected apps follow their profile (Profile Override) or alternate Listening and Watching every 5 seconds (Kind Rotation); all others use the Adaptive manner.",
+              "cycling": "Chosen apps alternate Listening and Watching every 5 seconds — most useful for browsers and apps of mixed media kinds."
             }
           }
         },

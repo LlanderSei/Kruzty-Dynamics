@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Glorp-detects glorp type: glorp and blop be Glorp-listening, zlorp be Glorp-watching.",
               "profileOverride": "Each glorp-app follows its glorp-profile glorp type.",
-              "perApp": "Selected gllorp follow profile (Glorp Override) or alternate every 5 glorp-seconds (Glorp Cycle); rest use Glorp-adaptive."
+              "perApp": "Selected gllorp follow profile (Glorp Override) or alternate every 5 glorp-seconds (Glorp Cycle); rest use Glorp-adaptive.",
+              "cycling": "Chosen gllorp alternate Glorp-listening and Glorp-watching every 5 glorp-seconds — useful for glorp-browsers and mixed glorp-types."
             }
           }
         },

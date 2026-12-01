@@ -454,7 +454,8 @@
             "details": {
               "autoAdaptive": "Otkriva vrstu medija: glazba i audio prikazuju se kao Slušanje, video kao Gledanje.",
               "profileOverride": "Svaka medijska aplikacija prati vrstu aktivnosti iz svog profila.",
-              "perApp": "Odabrane aplikacije prate profil (Zamjena profila) ili se izmjenjuju Slušanje i Gledanje svakih 5 sekundi (Ciklanje vrste); ostale koriste automatsku prilagodbu."
+              "perApp": "Odabrane aplikacije prate profil (Zamjena profila) ili se izmjenjuju Slušanje i Gledanje svakih 5 sekundi (Ciklanje vrste); ostale koriste automatsku prilagodbu.",
+              "cycling": "Odabrane aplikacije izmjenjuju Slušanje i Gledanje svakih 5 sekundi — korisno za preglednike i aplikacije s miješanim vrstama medija."
             }
           }
         },
