@@ -463,6 +463,10 @@
           "empty": "アプリが選択されていません。",
           "available": "利用可能なアプリ",
           "movedToast": "{app} を別のリストから移動しました。"
+        },
+        "shortStatus": {
+          "title": "短いステータス行",
+          "desc": "メディア再生中にステータス行（メンバー一覧、DM）に表示する内容"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "ライト"
     },
     "allApps": "すべてのアプリ",
-    "disabledOnly": "無効のみ"
+    "disabledOnly": "無効のみ",
+    "shortStatus": {
+      "name": "アプリ名",
+      "state": "ステータス行",
+      "details": "曲名（詳細）"
+    }
   },
   "labels": {
     "activityStatus": "アクティビティステータス",

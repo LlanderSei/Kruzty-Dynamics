@@ -463,6 +463,10 @@
           "empty": "Tidak ada aplikasi dipilih.",
           "available": "Aplikasi tersedia",
           "movedToast": "{app} dipindahkan dari daftar lain."
+        },
+        "shortStatus": {
+          "title": "Baris status singkat",
+          "desc": "Yang ditampilkan baris status (daftar anggota, DM) saat pemutaran media"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Terang"
     },
     "allApps": "Semua aplikasi",
-    "disabledOnly": "Hanya nonaktif"
+    "disabledOnly": "Hanya nonaktif",
+    "shortStatus": {
+      "name": "Nama aplikasi",
+      "state": "Baris status",
+      "details": "Judul lagu (Detail)"
+    }
   },
   "labels": {
     "activityStatus": "Status Aktivitas",

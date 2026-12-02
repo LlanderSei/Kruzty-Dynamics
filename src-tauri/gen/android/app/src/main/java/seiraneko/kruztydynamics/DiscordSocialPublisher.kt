@@ -140,11 +140,24 @@ internal object DiscordSocialPublisher {
       start,
       end,
       buttonValues,
+      statusDisplayFor(config, domain),
     )
     log(
       "info",
       "Discord presence send: account=$accountId domain=$domain activityType=$activityType platform=$platform header='${state.optString("title")}' title='${state.optString("details")}' state='${state.optString("state")}' assetTooltip='$assetTooltip' imageConfigured=${largeImage.isNotBlank()} buttons=${buttonValues.size}"
     )
+  }
+
+  // What the short status line shows ("Listening to <this>"). The Social SDK always
+  // names the activity after the Discord app, so media defaults to the details line
+   // (the song title); apps keep Discord's default (the app name).
+  private fun statusDisplayFor(config: JSONObject, domain: String): Int {
+    if (domain != "media") return -1
+    return when ((config.optJSONObject("mediaConfig") ?: JSONObject()).optString("shortStatus", "details")) {
+      "name" -> 0
+      "state" -> 1
+      else -> 2
+    }
   }
 
   fun stop() {

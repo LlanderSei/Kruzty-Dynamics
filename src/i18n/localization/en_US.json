@@ -518,6 +518,10 @@
           "available": "Available Applications",
           "movedToast": "{app} moved from the other list."
         },
+        "shortStatus": {
+          "title": "Short Status Line",
+          "desc": "What the status line shows (member list, DMs) while media plays"
+        },
         "timeRemaining": {
           "title": "Time Remaining",
           "desc": "Shows the usual start/current-end time remaining",
@@ -654,6 +658,11 @@
       "showPaused": "Show Paused State (Default)",
       "fallbackApp": "Fallback to Detected App",
       "hidePaused": "Hide Paused State"
+    },
+    "shortStatus": {
+      "name": "App Name",
+      "state": "State Line",
+      "details": "Song Title (Details)"
     }
   },
   "tokens": {

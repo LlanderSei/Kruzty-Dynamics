@@ -21,6 +21,7 @@ internal object DiscordSocialSdkNative {
     startTimestamp: Long,
     endTimestamp: Long,
     buttons: Array<String>,
+    statusDisplay: Int,
   )
   external fun setOnlineStatus(accountId: String, status: Int)
   external fun clearPresence(accountId: String)

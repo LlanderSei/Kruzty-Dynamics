@@ -463,6 +463,10 @@
           "empty": "Keine Anwendungen ausgewählt.",
           "available": "Verfügbare Anwendungen",
           "movedToast": "{app} aus der anderen Liste verschoben."
+        },
+        "shortStatus": {
+          "title": "Kurze Statuszeile",
+          "desc": "Was die Statuszeile (Mitgliederliste, DMs) bei Medienwiedergabe zeigt"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Hell"
     },
     "allApps": "Alle Apps",
-    "disabledOnly": "Nur deaktivierte"
+    "disabledOnly": "Nur deaktivierte",
+    "shortStatus": {
+      "name": "App-Name",
+      "state": "Statuszeile",
+      "details": "Songtitel (Details)"
+    }
   },
   "labels": {
     "activityStatus": "Aktivitätsstatus",

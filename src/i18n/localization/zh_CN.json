@@ -463,6 +463,10 @@
           "empty": "未选择任何应用。",
           "available": "可用应用",
           "movedToast": "{app} 已从另一个列表移出。"
+        },
+        "shortStatus": {
+          "title": "短状态行",
+          "desc": "媒体播放时状态行（成员列表、私信）显示的内容"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "浅色"
     },
     "allApps": "所有应用",
-    "disabledOnly": "仅已禁用"
+    "disabledOnly": "仅已禁用",
+    "shortStatus": {
+      "name": "应用名称",
+      "state": "状态行",
+      "details": "歌曲标题（详情）"
+    }
   },
   "labels": {
     "activityStatus": "活动状态",

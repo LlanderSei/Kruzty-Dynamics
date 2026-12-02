@@ -463,6 +463,10 @@
           "empty": "Nema odabranih aplikacija.",
           "available": "Dostupne aplikacije",
           "movedToast": "{app} premješten s druge liste."
+        },
+        "shortStatus": {
+          "title": "Kratka linija statusa",
+          "desc": "Što linija statusa (lista članova, DM) prikazuje tijekom reprodukcije"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Svijetla"
     },
     "allApps": "Sve aplikacije",
-    "disabledOnly": "Samo onemogućene"
+    "disabledOnly": "Samo onemogućene",
+    "shortStatus": {
+      "name": "Naziv aplikacije",
+      "state": "Linija statusa",
+      "details": "Naslov pjesme (Detalji)"
+    }
   },
   "labels": {
     "activityStatus": "Status aktivnosti",

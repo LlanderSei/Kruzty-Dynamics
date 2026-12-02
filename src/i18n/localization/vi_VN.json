@@ -463,6 +463,10 @@
           "empty": "Không có ứng dụng nào được chọn.",
           "available": "Ứng dụng khả dụng",
           "movedToast": "Đã chuyển {app} từ danh sách khác."
+        },
+        "shortStatus": {
+          "title": "Dòng trạng thái ngắn",
+          "desc": "Những gì dòng trạng thái (danh sách thành viên, DM) hiển thị khi phát media"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Sáng"
     },
     "allApps": "Tất cả ứng dụng",
-    "disabledOnly": "Chỉ bị tắt"
+    "disabledOnly": "Chỉ bị tắt",
+    "shortStatus": {
+      "name": "Tên ứng dụng",
+      "state": "Dòng trạng thái",
+      "details": "Tiêu đề bài hát (Chi tiết)"
+    }
   },
   "labels": {
     "activityStatus": "Trạng thái hoạt động",

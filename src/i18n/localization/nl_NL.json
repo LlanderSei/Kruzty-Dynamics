@@ -463,6 +463,10 @@
           "empty": "Geen apps geselecteerd.",
           "available": "Beschikbare apps",
           "movedToast": "{app} verplaatst vanuit de andere lijst."
+        },
+        "shortStatus": {
+          "title": "Korte statusregel",
+          "desc": "Wat de statusregel (ledenlijst, DM's) toont tijdens het afspelen"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Licht"
     },
     "allApps": "Alle apps",
-    "disabledOnly": "Alleen uitgeschakeld"
+    "disabledOnly": "Alleen uitgeschakeld",
+    "shortStatus": {
+      "name": "App-naam",
+      "state": "Statusregel",
+      "details": "Songtitel (Details)"
+    }
   },
   "labels": {
     "activityStatus": "Activiteitsstatus",

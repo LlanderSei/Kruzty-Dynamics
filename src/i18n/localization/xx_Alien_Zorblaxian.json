@@ -463,6 +463,10 @@
           "empty": "No zlorp selected.",
           "available": "Available Zlorp",
           "movedToast": "{app} glorp-moved from other glorp-list."
+        },
+        "shortStatus": {
+          "title": "Glorp Status Line",
+          "desc": "What glorp-status line (member list, DM) shows durin' glorp-playback"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Light"
     },
     "allApps": "All Zlorp",
-    "disabledOnly": "Unglorped Only"
+    "disabledOnly": "Unglorped Only",
+    "shortStatus": {
+      "name": "Glorp Name",
+      "state": "Glorp Line",
+      "details": "Glorp Title (Details)"
+    }
   },
   "labels": {
     "activityStatus": "Activity Status",
