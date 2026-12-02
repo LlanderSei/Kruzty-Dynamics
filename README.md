@@ -10,12 +10,12 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Minimum%20SDK-27-5b5ef7?style=flat-square" alt="Min SDK 27" />
-    <img src="https://img.shields.io/badge/Tauri-v2-5b5ef7?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
-    <img src="https://img.shields.io/badge/React-19-5b5ef7?style=flat-square&logo=react&logoColor=white" alt="React 19" />
-    <img src="https://img.shields.io/badge/Rust-Backend-5b5ef7?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
-    <img src="https://img.shields.io/badge/License-GPL--3.0-5b5ef7?style=flat-square" alt="GPL-3.0" />
-    <img src="https://img.shields.io/github/v/release/LlanderSei/Kruzty-Dynamics?style=flat-square&color=5b5ef7&display_name=release" alt="Latest Release" />
+    <a href="https://developer.android.com/studio"><img src="https://img.shields.io/badge/Minimum%20SDK-27-5b5ef7?style=for-the-badge&color=34a853&logo=androidstudio&logoColor=white" alt="Min SDK 27" /></a>
+    <a href="https://tauri.app/"><img src="https://img.shields.io/badge/Tauri-v2-5b5ef7?style=for-the-badge&logo=tauri&logoColor=white&color=ffc131" alt="Tauri v2" /></a>
+    <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-5b5ef7?style=for-the-badge&logo=react&logoColor=white&color=58c4dc" alt="React 19" /></a>
+    <a href="https://rust-lang.org/"><img src="https://img.shields.io/badge/Rust-Backend-5b5ef7?style=for-the-badge&logo=rust&logoColor=white&color=a22701" alt="Rust" /></a>
+    <a href="https://github.com/LlanderSei/Kruzty-Dynamics/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-5b5ef7?style=for-the-badge" alt="GPL-3.0" /></a>
+    <a href="https://github.com/LlanderSei/Kruzty-Dynamics/releases/latest"><img src="https://img.shields.io/github/v/release/LlanderSei/Kruzty-Dynamics?style=for-the-badge&color=ffa63d&display_name=release" alt="Latest Release" /></a>
   </p>
 </div>
 
@@ -65,7 +65,7 @@
 
 <div align="center">
   <a href="https://github.com/LlanderSei/Kruzty-Dynamics/releases/latest">
-    <img src="https://img.shields.io/badge/Download%20Latest%20APK-GitHub%20Releases-5b5ef7?style=for-the-badge&logo=github&logoColor=white" alt="Download from GitHub Releases" height="48" />
+    <img src="https://img.shields.io/badge/Download%20Latest%20APK-GitHub%20Releases-5b5ef7?style=for-the-badge&logo=github&logoColor=white&color=ffa63d" alt="Download from GitHub Releases" height="48" />
   </a>
 </div>
 
