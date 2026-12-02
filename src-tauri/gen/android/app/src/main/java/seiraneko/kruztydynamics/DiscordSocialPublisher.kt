@@ -140,12 +140,17 @@ internal object DiscordSocialPublisher {
       start,
       end,
       buttonValues,
+      statusDisplayFor(domain),
     )
     log(
       "info",
       "Discord presence send: account=$accountId domain=$domain activityType=$activityType platform=$platform header='${state.optString("title")}' title='${state.optString("details")}' state='${state.optString("state")}' assetTooltip='$assetTooltip' imageConfigured=${largeImage.isNotBlank()} buttons=${buttonValues.size}"
     )
   }
+
+  // What the short status line shows: the song title while media is playing (as Spotify does),
+  // otherwise Discord's default (the app name).
+  private fun statusDisplayFor(domain: String): Int = if (domain == "media") 2 else -1
 
   fun stop() {
     es.execute {

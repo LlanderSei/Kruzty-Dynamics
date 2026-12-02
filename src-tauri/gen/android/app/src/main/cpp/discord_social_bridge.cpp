@@ -213,7 +213,8 @@ extern "C" JNIEXPORT void JNICALL
 Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_updatePresence(
   JNIEnv* env, jobject, jstring accountId, jstring name, jstring details, jstring state,
   jstring largeImage, jstring largeText, jstring smallImage, jstring smallText,
-  jint activityType, jstring supportedPlatform, jlong startTimestamp, jlong endTimestamp, jobjectArray buttonValues) {
+  jint activityType, jstring supportedPlatform, jlong startTimestamp, jlong endTimestamp, jobjectArray buttonValues,
+  jint statusDisplay) {
   const std::string id = toString(env, accountId);
   if (id.empty()) return;
   discordpp::Activity activity{};
@@ -231,6 +232,15 @@ Java_seiraneko_kruztydynamics_DiscordSocialSdkNative_updatePresence(
   if (!nameText.empty()) activity.SetName(nameText);
   if (!detailsText.empty()) activity.SetDetails(detailsText);
   if (!stateText.empty()) activity.SetState(stateText);
+  // Which field the short status line shows ("Listening to <this>"). The Social SDK always
+  // names the activity after the Discord app, so without this the status line reads
+  // "Listening to Kruzty Dynamics" rather than the song. 0 name, 1 state, 2 details; -1 leaves it unset.
+  if (statusDisplay == 2 && !detailsText.empty())
+    activity.SetStatusDisplayType(discordpp::StatusDisplayTypes::Details);
+  else if (statusDisplay == 1 && !stateText.empty())
+    activity.SetStatusDisplayType(discordpp::StatusDisplayTypes::State);
+  else if (statusDisplay == 0)
+    activity.SetStatusDisplayType(discordpp::StatusDisplayTypes::Name);
 
   discordpp::ActivityAssets assets{};
   const auto large = toString(env, largeImage);
