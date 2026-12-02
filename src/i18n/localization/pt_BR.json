@@ -463,6 +463,10 @@
           "empty": "Nenhum aplicativo selecionado.",
           "available": "Aplicativos disponíveis",
           "movedToast": "{app} movido da outra lista."
+        },
+        "shortStatus": {
+          "title": "Linha de status curta",
+          "desc": "O que a linha de status (lista de membros, DMs) mostra durante a reprodução"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Claro"
     },
     "allApps": "Todos os apps",
-    "disabledOnly": "Somente desativados"
+    "disabledOnly": "Somente desativados",
+    "shortStatus": {
+      "name": "Nome do app",
+      "state": "Linha de estado",
+      "details": "Título da música (Detalhes)"
+    }
   },
   "labels": {
     "activityStatus": "Status de Atividade",

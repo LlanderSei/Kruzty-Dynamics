@@ -463,6 +463,10 @@
           "empty": "No blop selected.",
           "available": "Available Blop",
           "movedToast": "{app} blop-moved from other blop-list."
+        },
+        "shortStatus": {
+          "title": "Blop Status Line",
+          "desc": "What blop-status line (member list, DM) shows durin' blop-playback"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Ⱡł₲Ⱨ₮"
     },
     "allApps": "All Blops",
-    "disabledOnly": "Unblopped Only"
+    "disabledOnly": "Unblopped Only",
+    "shortStatus": {
+      "name": "Blop Name",
+      "state": "Blop Line",
+      "details": "Blop Title (Details)"
+    }
   },
   "labels": {
     "activityStatus": "₳₵₮łVł₮Ɏ ₴₮₳₮Ʉ₴",

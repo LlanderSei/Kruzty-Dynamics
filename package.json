@@ -1,7 +1,7 @@
 {
   "name": "kruzty-dynamics",
   "private": true,
-  "version": "1.4",
+  "version": "1.5",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "tauri": "tauri"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.12.5",
+    "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-log": "^2.10.2",
     "lucide-react": "^1.76.0",
     "react": "^19.3.1",

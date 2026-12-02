@@ -10,6 +10,7 @@ import type {
   MediaDetectionScope,
   MediaActivityTypeMode,
   PausedMediaResolution,
+  ShortStatusDisplay,
 } from '../../types'
 import { notifyServiceConfigChanged } from '../dashboard/serviceConfig'
 import { useTranslation } from '../../i18n/useTranslation'
@@ -66,6 +67,17 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
     return 'auto-adaptive'
   })
 
+  const [shortStatus, setShortStatus] = useState<ShortStatusDisplay>(() => {
+    try {
+      const saved = localStorage.getItem(MEDIA_CONFIG_STORAGE_KEY)
+      if (saved) {
+        const val = JSON.parse(saved).shortStatus
+        if (val === 'name' || val === 'state' || val === 'details') return val
+      }
+    } catch {}
+    return 'details'
+  })
+
   const [timeRemaining, setTimeRemaining] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem(MEDIA_CONFIG_STORAGE_KEY)
@@ -120,11 +132,12 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
           pausedResolution,
           typeOverrideApps,
           typeCyclingApps,
+          shortStatus,
         })
       )
       notifyServiceConfigChanged()
     } catch {}
-  }, [priorityMode, mediaScope, activityTypeMode, timeRemaining, pausedResolution, typeOverrideApps, typeCyclingApps])
+  }, [priorityMode, mediaScope, activityTypeMode, timeRemaining, pausedResolution, typeOverrideApps, typeCyclingApps, shortStatus])
 
   const pickerSelected = typePicker === 'cycling' ? typeCyclingApps : typeOverrideApps
   const pickerOther = typePicker === 'cycling' ? typeOverrideApps : typeCyclingApps
@@ -337,7 +350,33 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
             )}
           </div>
 
-          {/* Option 4: Time Remaining */}
+          {/* Option 4: Short Status Line */}
+          <div
+            className="p-3.5 rounded-2xl border space-y-2.5 transition-colors"
+            style={{
+              backgroundColor: 'var(--color-bg-surface)',
+              borderColor: 'var(--color-border)',
+            }}
+          >
+            <div>
+              <span className="text-xs font-bold block">{t.subPages.media.presenceConfig.shortStatus.title}</span>
+              <p className="text-[11px] mt-0.5 leading-snug" style={{ color: 'var(--color-text-muted)' }}>
+                {t.subPages.media.presenceConfig.shortStatus.desc}
+              </p>
+            </div>
+
+            <Select
+              value={shortStatus}
+              onChange={e => setShortStatus(e.target.value as ShortStatusDisplay)}
+              fullWidth={true}
+            >
+              <option value="details">{t.choices.shortStatus.details}</option>
+              <option value="state">{t.choices.shortStatus.state}</option>
+              <option value="name">{t.choices.shortStatus.name}</option>
+            </Select>
+          </div>
+
+          {/* Option 5: Time Remaining */}
           <div
             className="p-3.5 rounded-2xl border flex items-center justify-between gap-4 transition-colors"
             style={{
@@ -363,7 +402,7 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
             </div>
           </div>
 
-          {/* Option 5: Paused Media Resolution */}
+          {/* Option 6: Paused Media Resolution */}
           <div
             className="p-3.5 rounded-2xl border space-y-2.5 transition-colors"
             style={{
@@ -402,7 +441,7 @@ export const MediaPresenceConfig: React.FC<MediaPresenceConfigProps> = ({
             </Select>
           </div>
 
-          {/* Link 6: Status Field Configuration */}
+          {/* Link 7: Status Field Configuration */}
           <div
             onClick={onNavigateToStatusFields}
             className="p-3.5 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer transition-all hover:border-[var(--color-accent)] active:scale-[0.99]"

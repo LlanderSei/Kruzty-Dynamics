@@ -463,6 +463,10 @@
           "empty": "선택된 앱이 없습니다.",
           "available": "사용 가능한 앱",
           "movedToast": "{app}이(가) 다른 목록에서 이동되었습니다."
+        },
+        "shortStatus": {
+          "title": "짧은 상태 줄",
+          "desc": "미디어 재생 중 상태 줄(멤버 목록, DM)에 표시할 내용"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "라이트"
     },
     "allApps": "모든 앱",
-    "disabledOnly": "비활성화된 앱만"
+    "disabledOnly": "비활성화된 앱만",
+    "shortStatus": {
+      "name": "앱 이름",
+      "state": "상태 줄",
+      "details": "곡 제목(세부정보)"
+    }
   },
   "labels": {
     "activityStatus": "활동 상태",

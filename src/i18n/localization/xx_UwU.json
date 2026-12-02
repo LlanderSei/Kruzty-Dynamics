@@ -463,6 +463,10 @@
           "empty": "No apps selected ^w^",
           "available": "Available Apps",
           "movedToast": "Moved {app} from the other list ^w^"
+        },
+        "shortStatus": {
+          "title": "Short Status Line uwu",
+          "desc": "What the status line (member list, DMs) shows during playback owo"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Wight uwu"
     },
     "allApps": "All Apps",
-    "disabledOnly": "Disabled Only"
+    "disabledOnly": "Disabled Only",
+    "shortStatus": {
+      "name": "App Name",
+      "state": "State Line",
+      "details": "Song Title (Details)"
+    }
   },
   "labels": {
     "activityStatus": "Activity Status uwu",

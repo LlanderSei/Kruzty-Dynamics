@@ -140,7 +140,7 @@ internal object DiscordSocialPublisher {
       start,
       end,
       buttonValues,
-      statusDisplayFor(domain),
+      statusDisplayFor(config, domain),
     )
     log(
       "info",
@@ -148,9 +148,17 @@ internal object DiscordSocialPublisher {
     )
   }
 
-  // What the short status line shows: the song title while media is playing (as Spotify does),
-  // otherwise Discord's default (the app name).
-  private fun statusDisplayFor(domain: String): Int = if (domain == "media") 2 else -1
+  // What the short status line shows ("Listening to <this>"). The Social SDK always
+  // names the activity after the Discord app, so media defaults to the details line
+   // (the song title); apps keep Discord's default (the app name).
+  private fun statusDisplayFor(config: JSONObject, domain: String): Int {
+    if (domain != "media") return -1
+    return when ((config.optJSONObject("mediaConfig") ?: JSONObject()).optString("shortStatus", "details")) {
+      "name" -> 0
+      "state" -> 1
+      else -> 2
+    }
+  }
 
   fun stop() {
     es.execute {

@@ -49,6 +49,7 @@ export type MediaDetectionScope = 'all' | 'enabled-only'
 
 export type MediaActivityTypeMode = 'auto-adaptive' | 'app-profile-override' | 'per-app' // auto-adaptive: 2 (Listening) for music/audio, 3 (Watching) for video; per-app: typeOverrideApps follow their profile, typeCyclingApps alternate 2<->3 every 5s
 export type PausedMediaResolution = 'show-paused' | 'fallback-app' | 'hide-status'
+export type ShortStatusDisplay = 'name' | 'state' | 'details' // what the short status line shows while media plays
 
 export interface CustomFallbackConfig {
   name: string

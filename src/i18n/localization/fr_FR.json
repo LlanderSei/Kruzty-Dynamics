@@ -463,6 +463,10 @@
           "empty": "Aucune application sélectionnée.",
           "available": "Applications disponibles",
           "movedToast": "{app} déplacé depuis l'autre liste."
+        },
+        "shortStatus": {
+          "title": "Ligne de statut courte",
+          "desc": "Ce que la ligne de statut (liste des membres, MP) affiche pendant la lecture"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Clair"
     },
     "allApps": "Toutes les applications",
-    "disabledOnly": "Désactivées uniquement"
+    "disabledOnly": "Désactivées uniquement",
+    "shortStatus": {
+      "name": "Nom de l'application",
+      "state": "Ligne d'état",
+      "details": "Titre du morceau (Détails)"
+    }
   },
   "labels": {
     "activityStatus": "Statut de l'activité",

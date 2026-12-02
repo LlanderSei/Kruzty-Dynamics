@@ -463,6 +463,10 @@
           "empty": "Seçili uygulama yok.",
           "available": "Kullanılabilir uygulamalar",
           "movedToast": "{app} diğer listeden taşındı."
+        },
+        "shortStatus": {
+          "title": "Kısa durum satırı",
+          "desc": "Medya oynatılırken durum satırının (üye listesi, DM) gösterdiği"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Açık"
     },
     "allApps": "Tüm uygulamalar",
-    "disabledOnly": "Yalnızca devre dışı"
+    "disabledOnly": "Yalnızca devre dışı",
+    "shortStatus": {
+      "name": "Uygulama adı",
+      "state": "Durum satırı",
+      "details": "Şarkı başlığı (Ayrıntılar)"
+    }
   },
   "labels": {
     "activityStatus": "Etkinlik Durumu",

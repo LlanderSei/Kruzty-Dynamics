@@ -463,6 +463,10 @@
           "empty": "Walang napiling app.",
           "available": "Mga available na app",
           "movedToast": "Inilipat ang {app} mula sa ibang listahan."
+        },
+        "shortStatus": {
+          "title": "Maikling status line",
+          "desc": "Ano ang ipinapakita ng status line (member list, DM) habang nagpe-play"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Maliwanag"
     },
     "allApps": "Lahat ng app",
-    "disabledOnly": "Naka-disable lamang"
+    "disabledOnly": "Naka-disable lamang",
+    "shortStatus": {
+      "name": "App name",
+      "state": "Status line",
+      "details": "Song title (Details)"
+    }
   },
   "labels": {
     "activityStatus": "Status ng Aktibidad",

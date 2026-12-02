@@ -463,6 +463,10 @@
           "empty": "Nessuna applicazione selezionata.",
           "available": "Applicazioni disponibili",
           "movedToast": "{app} spostato dall'altra lista."
+        },
+        "shortStatus": {
+          "title": "Riga di stato breve",
+          "desc": "Cosa mostra la riga di stato (elenco membri, DM) durante la riproduzione"
         }
       }
     },
@@ -534,7 +538,12 @@
       "light": "Chiaro"
     },
     "allApps": "Tutte le app",
-    "disabledOnly": "Solo disattivate"
+    "disabledOnly": "Solo disattivate",
+    "shortStatus": {
+      "name": "Nome app",
+      "state": "Riga di stato",
+      "details": "Titolo del brano (Dettagli)"
+    }
   },
   "labels": {
     "activityStatus": "Stato dell'attività",
