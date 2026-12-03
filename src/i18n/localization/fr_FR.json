@@ -691,5 +691,18 @@
     "checkingUpdates": "Recherche de mises à jour",
     "default": "Par défaut",
     "view": "Voir"
+  },
+  "nav": {
+    "service": "Service",
+    "accounts": "Comptes",
+    "settings": "Paramètres et plus"
+  },
+  "toast": {
+    "duplicateAccount": "Ce compte Discord est déjà ajouté.",
+    "insufficientPermissions": "Autorisations insuffisantes. Vérifiez Paramètres et plus > Vérifier les autorisations",
+    "newVersionAvailable": "Nouvelle version disponible !",
+    "updateDetected": "Une nouvelle version actuelle a été détectée !",
+    "latestVersion": "Ceci est la dernière version !",
+    "updateCheckFailed": "Impossible de vérifier les mises à jour."
   }
 }

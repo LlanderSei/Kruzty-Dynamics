@@ -691,5 +691,18 @@
     "checkingUpdates": "البحث عن التحديثات",
     "default": "افتراضي",
     "view": "عرض"
+  },
+  "nav": {
+    "service": "الخدمة",
+    "accounts": "الحسابات",
+    "settings": "الإعدادات والمزيد"
+  },
+  "toast": {
+    "duplicateAccount": "تمت إضافة حساب Discord هذا بالفعل.",
+    "insufficientPermissions": "صلاحيات غير كافية. يرجى التحقق من الإعدادات والمزيد > التحقق من الصلاحيات",
+    "newVersionAvailable": "نسخة جديدة متاحة!",
+    "updateDetected": "تم اكتشاف نسخة أحدث!",
+    "latestVersion": "هذا هو الإصدار الأحدث!",
+    "updateCheckFailed": "تعذر التحقق من التحديثات."
   }
 }

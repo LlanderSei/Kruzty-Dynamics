@@ -691,5 +691,18 @@
     "checkingUpdates": "檢查是否有更新",
     "default": "預設",
     "view": "檢視"
+  },
+  "nav": {
+    "service": "服務",
+    "accounts": "帳號",
+    "settings": "設定和更多"
+  },
+  "toast": {
+    "duplicateAccount": "此 Discord 帳號已新增。",
+    "insufficientPermissions": "權限不足。請檢查 設定和更多 > 檢查權限",
+    "newVersionAvailable": "新版本可用！",
+    "updateDetected": "偵測到新的最新版本！",
+    "latestVersion": "這是最新版本！",
+    "updateCheckFailed": "無法檢查更新。"
   }
 }

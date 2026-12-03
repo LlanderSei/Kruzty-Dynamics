@@ -691,5 +691,18 @@
     "checkingUpdates": "업데이트 확인 중",
     "default": "기본값",
     "view": "보기"
+  },
+  "nav": {
+    "service": "서비스",
+    "accounts": "계정",
+    "settings": "설정 및 더 보기"
+  },
+  "toast": {
+    "duplicateAccount": "이 Discord 계정은 이미 추가되었습니다.",
+    "insufficientPermissions": "권한이 부족합니다. 설정 및 더 보기 > 권한 확인을 확인하세요",
+    "newVersionAvailable": "새 버전 사용 가능!",
+    "updateDetected": "새 최신 버전이 감지되었습니다!",
+    "latestVersion": "이것은 최신 버전입니다!",
+    "updateCheckFailed": "업데이트를 확인할 수 없습니다."
   }
 }

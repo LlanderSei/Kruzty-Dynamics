@@ -691,5 +691,18 @@
     "checkingUpdates": "Controleren op updates",
     "default": "Standaard",
     "view": "Bekijken"
+  },
+  "nav": {
+    "service": "Dienst",
+    "accounts": "Accounts",
+    "settings": "Instellingen & meer"
+  },
+  "toast": {
+    "duplicateAccount": "Dit Discord-account is al toegevoegd.",
+    "insufficientPermissions": "Onvoldoende machtigingen. Controleer Instellingen & meer > Machtigingen controleren",
+    "newVersionAvailable": "Nieuwe versie beschikbaar!",
+    "updateDetected": "Een nieuwe nieuwste versie is gedetecteerd!",
+    "latestVersion": "Dit is de nieuwste versie!",
+    "updateCheckFailed": "Kon updates niet controleren."
   }
 }

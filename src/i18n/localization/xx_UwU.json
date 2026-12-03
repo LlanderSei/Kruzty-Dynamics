@@ -691,5 +691,18 @@
     "checkingUpdates": "Checking fow updates uwu",
     "default": "Defauwt uwu",
     "view": "View uwu"
+  },
+  "nav": {
+    "service": "Service uwu",
+    "accounts": "Accounts owo",
+    "settings": "Settings & More uwu"
+  },
+  "toast": {
+    "duplicateAccount": "This Discord account is already added uwu",
+    "insufficientPermissions": "Insufficient permissions owo. Check Settings & More > Check Permissions",
+    "newVersionAvailable": "New version available uwu!",
+    "updateDetected": "A new latest version detected owo!",
+    "latestVersion": "This is the latest version uwu!",
+    "updateCheckFailed": "Couldn't check for updates owo..."
   }
 }

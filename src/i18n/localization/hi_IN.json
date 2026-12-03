@@ -691,5 +691,18 @@
     "checkingUpdates": "अपडेट्स की जाँच",
     "default": "डिफ़ॉल्ट",
     "view": "देखें"
+  },
+  "nav": {
+    "service": "सेवा",
+    "accounts": "खाते",
+    "settings": "सेटिंग्स और अधिक"
+  },
+  "toast": {
+    "duplicateAccount": "यह Discord खाता पहले ही जोड़ा जा चुका है।",
+    "insufficientPermissions": "अपर्याप्त अनुमतियाँ। कृपया सेटिंग्स और अधिक > अनुमतियाँ जाँचें देखें",
+    "newVersionAvailable": "नया संस्करण उपलब्ध है!",
+    "updateDetected": "एक नया नवीनतम संस्करण मिला है!",
+    "latestVersion": "यह नवीनतम संस्करण है!",
+    "updateCheckFailed": "अपडेट जाँचे नहीं जा सके।"
   }
 }

@@ -691,5 +691,18 @@
     "checkingUpdates": "Updates zorblax'k checking",
     "default": "Default",
     "view": "View"
+  },
+  "nav": {
+    "service": "Glorp Service",
+    "accounts": "Glorp Accounts",
+    "settings": "Glorp Settings & More"
+  },
+  "toast": {
+    "duplicateAccount": "This zlorp-account be already glorp-added",
+    "insufficientPermissions": "Glorp-permissions not enough, check Glorp-Settings & More > Glorp-Check",
+    "newVersionAvailable": "New glorp-version available!",
+    "updateDetected": "A new glorp-latest version detected!",
+    "latestVersion": "This be the glorp-latest version!",
+    "updateCheckFailed": "Couldn't glorp-check fer updates."
   }
 }

@@ -691,5 +691,18 @@
     "checkingUpdates": "检查更新",
     "default": "默认",
     "view": "查看"
+  },
+  "nav": {
+    "service": "服务",
+    "accounts": "账号",
+    "settings": "设置和更多"
+  },
+  "toast": {
+    "duplicateAccount": "此 Discord 账号已添加。",
+    "insufficientPermissions": "权限不足。请检查 设置和更多 > 检查权限",
+    "newVersionAvailable": "新版本可用！",
+    "updateDetected": "检测到新的最新版本！",
+    "latestVersion": "这是最新版本！",
+    "updateCheckFailed": "无法检查更新。"
   }
 }

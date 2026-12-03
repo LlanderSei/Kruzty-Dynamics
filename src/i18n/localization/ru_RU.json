@@ -691,5 +691,18 @@
     "checkingUpdates": "Проверка наличия обновлений",
     "default": "По умолчанию",
     "view": "Просмотреть"
+  },
+  "nav": {
+    "service": "Сервис",
+    "accounts": "Аккаунты",
+    "settings": "Настройки и ещё"
+  },
+  "toast": {
+    "duplicateAccount": "Этот аккаунт Discord уже добавлен.",
+    "insufficientPermissions": "Недостаточно разрешений. Проверьте Настройки и ещё > Проверить разрешения",
+    "newVersionAvailable": "Новая версия доступна!",
+    "updateDetected": "Обнаружена новая актуальная версия!",
+    "latestVersion": "Это последняя версия!",
+    "updateCheckFailed": "Не удалось проверить обновления."
   }
 }

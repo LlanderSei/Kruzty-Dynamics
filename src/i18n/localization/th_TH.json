@@ -691,5 +691,18 @@
     "checkingUpdates": "Checking for updates",
     "default": "ค่าเริ่มต้น",
     "view": "ดู"
+  },
+  "nav": {
+    "service": "บริการ",
+    "accounts": "บัญชี",
+    "settings": "การตั้งค่าและอื่นๆ"
+  },
+  "toast": {
+    "duplicateAccount": "บัญชี Discord นี้ถูกเพิ่มแล้ว",
+    "insufficientPermissions": "สิทธิ์ไม่เพียงพอ กรุณาตรวจสอบการตั้งค่าและอื่นๆ > ตรวจสอบสิทธิ์",
+    "newVersionAvailable": "มีรุ่นใหม่พร้อมใช้งาน!",
+    "updateDetected": "ตรวจพบรุ่นล่าสุดใหม่!",
+    "latestVersion": "นี่คือรุ่นล่าสุด!",
+    "updateCheckFailed": "ไม่สามารถตรวจสอบอัปเดตได้"
   }
 }

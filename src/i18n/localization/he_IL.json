@@ -691,5 +691,18 @@
     "checkingUpdates": "בדיקת עדכונים",
     "default": "ברירת מחדל",
     "view": "הצג"
+  },
+  "nav": {
+    "service": "שירות",
+    "accounts": "חשבונות",
+    "settings": "הגדרות ועוד"
+  },
+  "toast": {
+    "duplicateAccount": "חשבון Discord זה כבר נוסף.",
+    "insufficientPermissions": "הרשאות לא מספיקות. בדוק הגדרות ועוד > בדיקת הרשאות",
+    "newVersionAvailable": "גרסה חדשה זמינה!",
+    "updateDetected": "זוהתה גרסה חדשה יותר!",
+    "latestVersion": "זו הגרסה העדכנית ביותר!",
+    "updateCheckFailed": "לא ניתן לבדוק עדכונים."
   }
 }

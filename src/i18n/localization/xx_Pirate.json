@@ -691,5 +691,18 @@
     "checkingUpdates": "Checkin' fer updates",
     "default": "Default",
     "view": "View"
+  },
+  "nav": {
+    "service": "Service, matey",
+    "accounts": "Accounts, arrr",
+    "settings": "Settings & More, matey"
+  },
+  "toast": {
+    "duplicateAccount": "This Discord account be already added, matey",
+    "insufficientPermissions": "Not enough permissions, arrr. Check Settings & More > Check Permissions",
+    "newVersionAvailable": "New version be available, arrr!",
+    "updateDetected": "A new latest version be detected, matey!",
+    "latestVersion": "This be the latest version, arrr!",
+    "updateCheckFailed": "Couldn't check fer updates, arrr."
   }
 }

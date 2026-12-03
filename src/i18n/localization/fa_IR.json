@@ -691,5 +691,18 @@
     "checkingUpdates": "بررسی به‌روزرسانی‌ها",
     "default": "پیش‌فرض",
     "view": "مشاهده"
+  },
+  "nav": {
+    "service": "سرویس",
+    "accounts": "حساب‌ها",
+    "settings": "تنظیمات و بیشتر"
+  },
+  "toast": {
+    "duplicateAccount": "این حساب Discord قبلاً اضافه شده است.",
+    "insufficientPermissions": "مجوزها ناکافی است. لطفاً تنظیمات و بیشتر > بررسی مجوزها را بررسی کنید",
+    "newVersionAvailable": "نسخه جدید در دسترس است!",
+    "updateDetected": "یک نسخه جدیدتر شناسایی شد!",
+    "latestVersion": "این جدیدترین نسخه است!",
+    "updateCheckFailed": "بررسی به‌روزرسانی‌ها ناموفق بود."
   }
 }

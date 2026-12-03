@@ -691,5 +691,18 @@
     "checkingUpdates": "Checking for updates",
     "default": "Default",
     "view": "View"
+  },
+  "nav": {
+    "service": "Service",
+    "accounts": "Accounts",
+    "settings": "Settings & More"
+  },
+  "toast": {
+    "duplicateAccount": "This Discord account hath already been added.",
+    "insufficientPermissions": "Insufficient permissions, good sir. Pray check Settings & More > Check Permissions",
+    "newVersionAvailable": "A New Version be Available!",
+    "updateDetected": "A new latest version hath been detected!",
+    "latestVersion": "This be the latest version!",
+    "updateCheckFailed": "Couldst not check for updates."
   }
 }

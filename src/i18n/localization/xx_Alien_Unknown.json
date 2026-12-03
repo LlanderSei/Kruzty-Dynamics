@@ -691,5 +691,18 @@
     "checkingUpdates": "₵ⱧɆ₵₭ł₦₲ ₦ØØⱤĐ",
     "default": "ĐɆ₣₳ɄⱠ₮",
     "view": "VłɆ₩"
+  },
+  "nav": {
+    "service": "Blop Service",
+    "accounts": "Blop Accounts",
+    "settings": "Blop Settings & More"
+  },
+  "toast": {
+    "duplicateAccount": "This blop-account be already blop-added",
+    "insufficientPermissions": "Blop-permissions not enough, check Blop-Settings & More > Blop-Check",
+    "newVersionAvailable": "New blop-version available!",
+    "updateDetected": "A new blop-latest version detected!",
+    "latestVersion": "This be the blop-latest version!",
+    "updateCheckFailed": "Couldn't blop-check fer updates."
   }
 }

@@ -691,5 +691,18 @@
     "checkingUpdates": "C-checking for updates... S-stop being impatient!",
     "default": "D-default...",
     "view": "V-view..."
+  },
+  "nav": {
+    "service": "Service, baka",
+    "accounts": "Accounts, hmph",
+    "settings": "Settings & More, obviously"
+  },
+  "toast": {
+    "duplicateAccount": "This Discord account is already added, b-baka!",
+    "insufficientPermissions": "Insufficient permissions, I guess... Check Settings & More > Check Permissions, baka",
+    "newVersionAvailable": "New version available, obviously!",
+    "updateDetected": "A new latest version detected, hmph!",
+    "latestVersion": "This is the latest version, duh!",
+    "updateCheckFailed": "Couldn't check for updates, baka..."
   }
 }

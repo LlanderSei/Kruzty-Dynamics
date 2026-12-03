@@ -691,5 +691,18 @@
     "checkingUpdates": "Sinusuri ang mga pag-update",
     "default": "Default",
     "view": "Tingnan"
+  },
+  "nav": {
+    "service": "Serbisyo",
+    "accounts": "Mga account",
+    "settings": "Mga setting at iba pa"
+  },
+  "toast": {
+    "duplicateAccount": "Naidagdag na ang Discord account na ito.",
+    "insufficientPermissions": "Hindi sapat ang mga permiso. Pakisuri ang Mga setting at iba pa > Suriin ang mga permiso",
+    "newVersionAvailable": "Bagong bersyon available!",
+    "updateDetected": "May bagong pinakabagong bersyon na natukoy!",
+    "latestVersion": "Ito ang pinakabagong bersyon!",
+    "updateCheckFailed": "Hindi ma-check ang mga update."
   }
 }

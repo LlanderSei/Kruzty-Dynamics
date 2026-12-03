@@ -691,5 +691,18 @@
     "checkingUpdates": "Güncellemeleri kontrol etme",
     "default": "Varsayılan",
     "view": "Görüntüle"
+  },
+  "nav": {
+    "service": "Hizmet",
+    "accounts": "Hesaplar",
+    "settings": "Ayarlar ve Diğerleri"
+  },
+  "toast": {
+    "duplicateAccount": "Bu Discord hesabı zaten eklendi.",
+    "insufficientPermissions": "Yetersiz izinler. Lütfen Ayarlar ve Diğerleri > İzinleri Kontrol Et bölümünü kontrol edin",
+    "newVersionAvailable": "Yeni Sürüm Mevcut!",
+    "updateDetected": "Yeni en güncel sürüm algılandı!",
+    "latestVersion": "Bu en güncel sürüm!",
+    "updateCheckFailed": "Güncellemeler kontrol edilemedi."
   }
 }

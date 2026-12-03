@@ -691,5 +691,18 @@
     "checkingUpdates": "Memeriksa pembaruan",
     "default": "Default",
     "view": "Lihat"
+  },
+  "nav": {
+    "service": "Layanan",
+    "accounts": "Akun",
+    "settings": "Pengaturan & Lainnya"
+  },
+  "toast": {
+    "duplicateAccount": "Akun Discord ini sudah ditambahkan.",
+    "insufficientPermissions": "Izin tidak cukup. Silakan periksa Pengaturan & Lainnya > Periksa Izin",
+    "newVersionAvailable": "Versi Baru Tersedia!",
+    "updateDetected": "Versi terbaru baru terdeteksi!",
+    "latestVersion": "Ini adalah versi terbaru!",
+    "updateCheckFailed": "Tidak dapat memeriksa pembaruan."
   }
 }

@@ -691,5 +691,18 @@
     "checkingUpdates": "Provjera ažuriranja",
     "default": "Zadano",
     "view": "Prikaži"
+  },
+  "nav": {
+    "service": "Usluga",
+    "accounts": "Računi",
+    "settings": "Postavke i više"
+  },
+  "toast": {
+    "duplicateAccount": "Ovaj Discord račun je već dodan.",
+    "insufficientPermissions": "Nedovoljne dopuštenice. Provjeri Postavke i više > Provjera dopuštenica",
+    "newVersionAvailable": "Nova verzija je dostupna!",
+    "updateDetected": "Otkrivena je nova najnovija verzija!",
+    "latestVersion": "Ovo je najnovija verzija!",
+    "updateCheckFailed": "Nije moguće provjeriti ažuriranja."
   }
 }

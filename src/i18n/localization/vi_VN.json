@@ -691,5 +691,18 @@
     "checkingUpdates": "Kiểm tra các bản cập nhật",
     "default": "Mặc định",
     "view": "Xem"
+  },
+  "nav": {
+    "service": "Dịch vụ",
+    "accounts": "Tài khoản",
+    "settings": "Cài đặt & Khác"
+  },
+  "toast": {
+    "duplicateAccount": "Tài khoản Discord này đã được thêm.",
+    "insufficientPermissions": "Quyền không đủ. Vui lòng kiểm tra Cài đặt & Khác > Kiểm tra quyền",
+    "newVersionAvailable": "Phiên bản mới khả dụng!",
+    "updateDetected": "Đã phát hiện phiên bản mới nhất!",
+    "latestVersion": "Đây là phiên bản mới nhất!",
+    "updateCheckFailed": "Không thể kiểm tra cập nhật."
   }
 }
